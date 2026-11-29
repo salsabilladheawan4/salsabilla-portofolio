@@ -228,7 +228,7 @@ const experiences = [
     organization: 'ITO (Information Technology Olympiad) — Inti Eksekutif ITSA',
     type: 'Kepanitiaan',
     period: '2025',
-    image: 'assets/images/experience-placeholder.svg',
+    image: 'assets/images/experiences/ito-itsa.jpg',
     desc:
       'Kegiatan tahunan yang diselenggarakan oleh Inti Eksekutif ITSA (Information Technology Student Association) Politeknik Caltex Riau yang menghadirkan beragam cabang perlombaan teknologi informasi guna mewadahi inovasi dan kompetensi mahasiswa maupun pelajar.',
     highlights: ['Inti Eksekutif ITSA', 'Acara Tahunan', 'Kompetisi TI'],
@@ -269,6 +269,11 @@ const committeeGallery = [
   {
     src: 'assets/images/experiences/ideathon-x-impact.jpg',
     title: 'Ideathon X Impact — KEMENKRAF × KEMENLU',
+    year: '2025',
+  },
+  {
+    src: 'assets/images/experiences/ito-itsa.jpg',
+    title: 'ITO XIV × FEST — Inti Eksekutif ITSA',
     year: '2025',
   },
 ];
