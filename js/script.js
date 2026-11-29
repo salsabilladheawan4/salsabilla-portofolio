@@ -192,7 +192,7 @@ const experiences = [
     organization: 'Sidang Terbuka Senat — Pelantikan Mahasiswa Baru PCR',
     type: 'Kepanitiaan',
     period: '2025',
-    image: 'assets/images/experience-placeholder.svg',
+    image: 'assets/images/experiences/sidang-terbuka-senat.jpg',
     desc:
       'Bertugas pada Divisi Acara dalam rangkaian Sidang Terbuka Senat pelantikan mahasiswa baru Politeknik Caltex Riau. Mengatur rundown kegiatan, berkoordinasi dengan panitia lintas divisi, serta memastikan jalannya prosesi pelantikan berlangsung tertib dan khidmat.',
     highlights: ['Divisi Acara', 'Manajemen Rundown', 'Pelantikan Maba'],
@@ -204,7 +204,7 @@ const experiences = [
     organization: 'Goes To School (GTS) — Politeknik Caltex Riau',
     type: 'Kepanitiaan',
     period: '2025',
-    image: 'assets/images/experience-placeholder.svg',
+    image: 'assets/images/experiences/goes-to-school.jpg',
     desc:
       'Terlibat aktif dalam perencanaan dan pelaksanaan roadshow promosi kampus ke berbagai SMA/SMK di wilayah Kota Solok, Sumatera Barat. Berperan sebagai perwakilan wilayah dan duta kampus untuk memperkenalkan profil Politeknik Caltex Riau serta program-program studinya kepada calon mahasiswa baru.',
     highlights: ['Roadshow SMA/SMK', 'Duta Kampus', 'Kota Solok, Sumbar'],
@@ -216,7 +216,7 @@ const experiences = [
     organization: 'Ideathon X Impact — Kolaborasi KEMENKRAF & KEMENLU',
     type: 'Kepanitiaan',
     period: '2025',
-    image: 'assets/images/experience-placeholder.svg',
+    image: 'assets/images/experiences/ideathon-x-impact.jpg',
     desc:
       'Kolaborasi program kerja antara KEMENKRAF (Kementerian Ekonomi Kreatif) dan KEMENLU (Kementerian Luar Kampus) berupa lomba proposal ide kewirausahaan yang diharapkan mampu memberikan dampak nyata bagi mahasiswa untuk memulai maupun mengembangkan usahanya.',
     highlights: ['KEMENKRAF × KEMENLU', 'Lomba Proposal', 'Kewirausahaan'],
