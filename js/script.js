@@ -248,6 +248,32 @@ const experiences = [
 ];
 
 /* ============================================================================
+ * 1C. GALERI KUMPULAN FOTO KEPANITIAAN (TAMBAH FOTO BARU DI SINI)
+ * ============================================================================ */
+const committeeGallery = [
+  {
+    src: 'assets/images/experiences/iso-pcr-2026.jpg',
+    title: 'ISO PCR 2026 — Divisi Penugasan',
+    year: '2026',
+  },
+  {
+    src: 'assets/images/experiences/sidang-terbuka-senat.jpg',
+    title: 'Sidang Terbuka Senat — Pelantikan Maba PCR',
+    year: '2025',
+  },
+  {
+    src: 'assets/images/experiences/goes-to-school.jpg',
+    title: 'Goes To School — Politeknik Caltex Riau',
+    year: '2025',
+  },
+  {
+    src: 'assets/images/experiences/ideathon-x-impact.jpg',
+    title: 'Ideathon X Impact — KEMENKRAF × KEMENLU',
+    year: '2025',
+  },
+];
+
+/* ============================================================================
  * 2. INISIALISASI DOM & STATE
  * ============================================================================ */
 document.addEventListener('DOMContentLoaded', () => {
@@ -291,6 +317,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const expFilterButtons = document.querySelectorAll('.exp-filter-btn');
   const expPrevBtn = document.getElementById('exp-prev');
   const expNextBtn = document.getElementById('exp-next');
+
+  // Elemen Galeri Foto Kepanitiaan & Lightbox
+  const docGalleryGrid = document.getElementById('doc-gallery-grid');
+  const docGalleryInput = document.getElementById('doc-gallery-input');
+  const photoLightbox = document.getElementById('photo-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxCounter = document.getElementById('lightbox-counter');
+  const lightboxCloseBtn = document.getElementById('lightbox-close');
+  const lightboxPrevBtn = document.getElementById('lightbox-prev');
+  const lightboxNextBtn = document.getElementById('lightbox-next');
 
   // Elemen Navigasi Mobile, Scrollspy & Back-to-Top
   const navToggle = document.getElementById('nav-toggle');
@@ -772,6 +809,147 @@ document.addEventListener('DOMContentLoaded', () => {
   renderExperiences('Semua');
 
   /* ==========================================================================
+   * 3D. GALERI KUMPULAN FOTO KEPANITIAAN & LIGHTBOX POP-UP
+   * ========================================================================== */
+  const STORAGE_GALLERY_KEY = 'salsabilla_custom_committee_gallery';
+  let customGalleryPhotos = [];
+  let lightboxIndex = 0;
+
+  try {
+    const raw = safeStorageGet(STORAGE_GALLERY_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) customGalleryPhotos = parsed;
+    }
+  } catch {
+    customGalleryPhotos = [];
+  }
+
+  function getAllGalleryPhotos() {
+    return [
+      ...committeeGallery.map((item) => ({ ...item, isCustom: false })),
+      ...customGalleryPhotos.map((item, idx) => ({ ...item, isCustom: true, customIdx: idx })),
+    ];
+  }
+
+  function updateLightboxSlide(index) {
+    const allPhotos = getAllGalleryPhotos();
+    if (!allPhotos.length) return;
+    lightboxIndex = (index + allPhotos.length) % allPhotos.length;
+    const item = allPhotos[lightboxIndex];
+
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.title;
+    lightboxCaption.textContent = item.year ? `${item.title} (${item.year})` : item.title;
+    lightboxCounter.textContent = `${lightboxIndex + 1} / ${allPhotos.length}`;
+  }
+
+  function openLightbox(index) {
+    if (!photoLightbox) return;
+    lastFocusedElement = document.activeElement;
+    updateLightboxSlide(index);
+    photoLightbox.classList.add('is-open');
+    photoLightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    window.setTimeout(() => lightboxCloseBtn && lightboxCloseBtn.focus(), 40);
+  }
+
+  function closeLightbox() {
+    if (!photoLightbox || !photoLightbox.classList.contains('is-open')) return;
+    photoLightbox.classList.remove('is-open');
+    photoLightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+    }
+  }
+
+  function renderCommitteeGallery() {
+    if (!docGalleryGrid) return;
+    const allPhotos = getAllGalleryPhotos();
+    docGalleryGrid.innerHTML = '';
+
+    allPhotos.forEach((photo, idx) => {
+      const card = document.createElement('div');
+      card.className = 'doc-photo-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Perbesar foto ${photo.title}`);
+
+      card.innerHTML = `
+        <img src="${photo.src}" alt="${photo.title}" loading="lazy" />
+        <div class="doc-photo-caption">
+          <span>${photo.title}</span>
+          ${photo.year ? `<span class="doc-photo-year">${photo.year}</span>` : ''}
+        </div>
+        ${
+          photo.isCustom
+            ? '<button type="button" class="doc-photo-remove" aria-label="Hapus foto tambahan">&times;</button>'
+            : ''
+        }
+      `;
+
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.doc-photo-remove')) return;
+        openLightbox(idx);
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(idx);
+        }
+      });
+
+      if (photo.isCustom) {
+        const removeBtn = card.querySelector('.doc-photo-remove');
+        removeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          customGalleryPhotos.splice(photo.customIdx, 1);
+          safeStorageSet(STORAGE_GALLERY_KEY, JSON.stringify(customGalleryPhotos));
+          renderCommitteeGallery();
+        });
+      }
+
+      docGalleryGrid.appendChild(card);
+    });
+  }
+
+  if (docGalleryInput) {
+    docGalleryInput.addEventListener('change', async (event) => {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      for (const file of files) {
+        try {
+          const dataUrl = await compressImageFile(file, 1100, 0.82);
+          const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+          customGalleryPhotos.push({
+            src: dataUrl,
+            title: cleanName || 'Dokumentasi Kegiatan',
+            year: '2026',
+          });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      safeStorageSet(STORAGE_GALLERY_KEY, JSON.stringify(customGalleryPhotos));
+      renderCommitteeGallery();
+      docGalleryInput.value = '';
+    });
+  }
+
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+  if (lightboxPrevBtn) lightboxPrevBtn.addEventListener('click', () => updateLightboxSlide(lightboxIndex - 1));
+  if (lightboxNextBtn) lightboxNextBtn.addEventListener('click', () => updateLightboxSlide(lightboxIndex + 1));
+  if (photoLightbox) {
+    photoLightbox.addEventListener('click', (e) => {
+      if (e.target === photoLightbox) closeLightbox();
+    });
+  }
+
+  renderCommitteeGallery();
+
+  /* ==========================================================================
    * 4. MODAL DETAIL PROYEK & GALERI SCREENSHOT
    * ========================================================================== */
   function updateModalSlide(index) {
@@ -929,8 +1107,15 @@ document.addEventListener('DOMContentLoaded', () => {
   mobileBackdrop.addEventListener('click', closeMobileMenu);
   mobileNavLinks.forEach((link) => link.addEventListener('click', closeMobileMenu));
 
-  // Navigasi keyboard untuk modal (Escape, Panah Kiri/Kanan) & mobile menu
+  // Navigasi keyboard untuk lightbox, modal (Escape, Panah Kiri/Kanan) & mobile menu
   document.addEventListener('keydown', (event) => {
+    if (photoLightbox && photoLightbox.classList.contains('is-open')) {
+      if (event.key === 'Escape') closeLightbox();
+      else if (event.key === 'ArrowRight') updateLightboxSlide(lightboxIndex + 1);
+      else if (event.key === 'ArrowLeft') updateLightboxSlide(lightboxIndex - 1);
+      return;
+    }
+
     if (event.key === 'Escape') {
       if (modalOverlay.classList.contains('is-open')) {
         closeProjectModal();

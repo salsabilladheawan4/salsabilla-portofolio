@@ -381,6 +381,25 @@
 
           <!-- 1 Kartu Horizontal Ringkas: Foto/Upload di Kiri, Detail di Kanan -->
           <article class="experience-preview" id="experience-preview" aria-live="polite"></article>
+
+          <!-- Galeri Kumpulan Foto Kepanitiaan -->
+          <div class="doc-gallery-block">
+            <div class="doc-gallery-head">
+              <div>
+                <p class="micro-label doc-gallery-label">GALERI DOKUMENTASI KEPANITIAAN</p>
+                <p class="doc-gallery-sub">Klik foto untuk memperbesar dokumentasi kegiatan.</p>
+              </div>
+              <label class="doc-add-btn" title="Tambah foto dokumentasi dari perangkat Anda">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Tambah Foto</span>
+                <input type="file" id="doc-gallery-input" accept="image/*" multiple hidden />
+              </label>
+            </div>
+            <div class="doc-gallery-grid" id="doc-gallery-grid"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -746,6 +765,45 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX GALERI FOTO KEPANITIAAN
+       ========================================================= -->
+  <div
+    class="lightbox-overlay"
+    id="photo-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Pratinjau foto dokumentasi kepanitiaan"
+    aria-hidden="true"
+  >
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup pratinjau foto">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Foto sebelumnya">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightbox-img" />
+      <figcaption class="lightbox-caption-row">
+        <span id="lightbox-caption"></span>
+        <span class="lightbox-counter" id="lightbox-counter"></span>
+      </figcaption>
+    </figure>
+
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Foto berikutnya">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
   </div>
 
   <!-- Script Interaktif -->
