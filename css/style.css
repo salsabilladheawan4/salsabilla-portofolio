@@ -1292,6 +1292,12 @@ button {
   color: var(--text-secondary);
 }
 
+.doc-gallery-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .doc-add-btn {
   width: 36px;
   height: 36px;
@@ -1311,16 +1317,27 @@ button {
   transform: translateY(-1px);
 }
 
+/* Galeri Horizontal: 3 Foto Besar Tampil Sekaligus, Bisa Digeser ke Samping */
 .doc-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-  gap: 0.75rem;
+  display: flex;
+  gap: 1.05rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0.2rem 0.1rem 0.5rem;
+}
+
+.doc-gallery-grid::-webkit-scrollbar {
+  display: none;
 }
 
 .doc-photo-card {
   position: relative;
+  flex: 0 0 calc((100% - 2.1rem) / 3);
+  scroll-snap-align: start;
   aspect-ratio: 3 / 2;
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--border-soft);
   background-color: var(--rose-soft);
@@ -2209,9 +2226,8 @@ button {
     row-gap: 1.25rem;
   }
 
-  .doc-gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.7rem;
+  .doc-photo-card {
+    flex: 0 0 82%;
   }
 
   .lightbox-overlay {
