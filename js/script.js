@@ -236,11 +236,11 @@ const experiences = [
   {
     id: 6,
     shortLabel: 'Cisco Conference',
-    role: 'Panitia / Peserta — Cisco Networking Academy',
-    organization: 'Cisco Conference (NetAcad)',
+    role: 'Panitia — Cisco Networking Academy',
+    organization: 'Cisco Conference (NetAcad) — Politeknik Caltex Riau',
     type: 'Konferensi',
     period: '2025',
-    image: 'assets/images/experience-placeholder.svg',
+    image: 'assets/images/experiences/cisco-conference.jpg',
     desc:
       'Acara tahunan yang diselenggarakan oleh Cisco Networking Academy (NetAcad) yang dihadiri para instruktur, akademisi, dan praktisi teknologi dari seluruh Indonesia untuk berbagi informasi, pembaruan kurikulum jaringan, serta strategi pengembangan talenta digital guna memperluas wawasan dan jejaring profesional.',
     highlights: ['Cisco NetAcad', 'Kurikulum Jaringan', 'Talenta Digital'],
@@ -274,6 +274,11 @@ const committeeGallery = [
   {
     src: 'assets/images/experiences/ito-itsa.jpg',
     title: 'ITO XIV × FEST — Inti Eksekutif ITSA',
+    year: '2025',
+  },
+  {
+    src: 'assets/images/experiences/cisco-conference.jpg',
+    title: 'Cisco Conference (NetAcad) — PCR',
     year: '2025',
   },
 ];
