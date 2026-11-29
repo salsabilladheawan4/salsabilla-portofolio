@@ -330,8 +330,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Elemen Galeri Foto Kepanitiaan & Lightbox
   const docGalleryGrid = document.getElementById('doc-gallery-grid');
-  const docGalleryPrevBtn = document.getElementById('doc-gallery-prev');
-  const docGalleryNextBtn = document.getElementById('doc-gallery-next');
   const docGalleryInput = document.getElementById('doc-gallery-input');
   const photoLightbox = document.getElementById('photo-lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
@@ -947,20 +945,6 @@ document.addEventListener('DOMContentLoaded', () => {
       safeStorageSet(STORAGE_GALLERY_KEY, JSON.stringify(customGalleryPhotos));
       renderCommitteeGallery();
       docGalleryInput.value = '';
-    });
-  }
-
-  if (docGalleryPrevBtn && docGalleryGrid) {
-    docGalleryPrevBtn.addEventListener('click', () => {
-      const step = Math.max(260, docGalleryGrid.clientWidth * 0.68);
-      docGalleryGrid.scrollBy({ left: -step, behavior: 'smooth' });
-    });
-  }
-
-  if (docGalleryNextBtn && docGalleryGrid) {
-    docGalleryNextBtn.addEventListener('click', () => {
-      const step = Math.max(260, docGalleryGrid.clientWidth * 0.68);
-      docGalleryGrid.scrollBy({ left: step, behavior: 'smooth' });
     });
   }
 
