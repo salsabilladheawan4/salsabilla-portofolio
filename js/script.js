@@ -176,14 +176,14 @@ const experiences = [
   {
     id: 1,
     shortLabel: 'ISO PCR',
-    role: 'Divisi Penugasan (Task Division)',
+    role: 'Divisi Tugas (Task Division)',
     organization: 'Informative Study Orientation (ISO) PCR 2026',
     type: 'Kepanitiaan',
     period: '2026',
     image: 'assets/images/experiences/iso-pcr-2026.jpg',
     desc:
-      'Merancang dan mengimplementasikan berbagai bentuk penugasan bagi mahasiswa baru selama rangkaian Informative Study Orientation (ISO) PCR 2026. Memastikan setiap tugas bersifat edukatif, membangun karakter, serta mendukung pemahaman mahasiswa baru terhadap kehidupan perkuliahan.',
-    highlights: ['Task Division', 'Orientasi Mahasiswa', 'Pengembangan Karakter'],
+      'Merancang dan mengimplementasikan berbagai bentuk tugas bagi mahasiswa baru selama rangkaian Informative Study Orientation (ISO) PCR 2026. Memastikan setiap tugas bersifat edukatif, membangun karakter, serta mendukung pemahaman mahasiswa baru terhadap kehidupan perkuliahan.',
+    highlights: ['Divisi Tugas', 'Orientasi Mahasiswa', 'Pengembangan Karakter'],
   },
   {
     id: 2,
@@ -223,15 +223,15 @@ const experiences = [
   },
   {
     id: 5,
-    shortLabel: 'ITO ITSA',
+    shortLabel: 'ITO 13 × FEST',
     role: 'Panitia Pelaksana',
-    organization: 'ITO (Information Technology Olympiad) — Inti Eksekutif ITSA',
+    organization: 'ITO 13 × FEST (Information Technology Olympiad) — ITSA',
     type: 'Kepanitiaan',
     period: '2025',
     image: 'assets/images/experiences/ito-itsa.jpg',
     desc:
-      'Kegiatan tahunan yang diselenggarakan oleh Inti Eksekutif ITSA (Information Technology Student Association) Politeknik Caltex Riau yang menghadirkan beragam cabang perlombaan teknologi informasi guna mewadahi inovasi dan kompetensi mahasiswa maupun pelajar.',
-    highlights: ['Inti Eksekutif ITSA', 'Acara Tahunan', 'Kompetisi TI'],
+      'Kegiatan tahunan yang diselenggarakan oleh ITSA (Information Technology Student Association) Politeknik Caltex Riau yang menghadirkan beragam cabang perlombaan teknologi informasi guna mewadahi inovasi dan kompetensi mahasiswa maupun pelajar.',
+    highlights: ['ITO 13 × FEST', 'Acara Tahunan', 'Kompetisi TI'],
   },
   {
     id: 6,
@@ -253,7 +253,7 @@ const experiences = [
 const committeeGallery = [
   {
     src: 'assets/images/experiences/iso-pcr-2026.jpg',
-    title: 'ISO PCR 2026 — Divisi Penugasan',
+    title: 'ISO PCR 2026 — Divisi Tugas',
     year: '2026',
   },
   {
@@ -273,7 +273,7 @@ const committeeGallery = [
   },
   {
     src: 'assets/images/experiences/ito-itsa.jpg',
-    title: 'ITO XIV × FEST — Inti Eksekutif ITSA',
+    title: 'ITO 13 × FEST',
     year: '2025',
   },
   {
