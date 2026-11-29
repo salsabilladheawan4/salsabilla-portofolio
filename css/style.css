@@ -1293,16 +1293,14 @@ button {
 }
 
 .doc-add-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.95rem;
-  border-radius: var(--radius-pill);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
   background-color: var(--rose-soft);
   color: var(--rose-dark);
   border: 1px solid rgba(201, 138, 146, 0.35);
-  font-size: 0.78rem;
-  font-weight: 600;
   cursor: pointer;
   transition: background-color var(--transition), color var(--transition), transform var(--transition);
 }
