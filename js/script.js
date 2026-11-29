@@ -180,7 +180,7 @@ const experiences = [
     organization: 'Informative Study Orientation (ISO) PCR 2026',
     type: 'Kepanitiaan',
     period: '2026',
-    image: 'assets/images/experience-placeholder.svg',
+    image: 'assets/images/experiences/iso-pcr-2026.jpg',
     desc:
       'Merancang dan mengimplementasikan berbagai bentuk penugasan bagi mahasiswa baru selama rangkaian Informative Study Orientation (ISO) PCR 2026. Memastikan setiap tugas bersifat edukatif, membangun karakter, serta mendukung pemahaman mahasiswa baru terhadap kehidupan perkuliahan.',
     highlights: ['Task Division', 'Orientasi Mahasiswa', 'Pengembangan Karakter'],
