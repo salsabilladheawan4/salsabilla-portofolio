@@ -239,7 +239,7 @@ const experiences = [
     role: 'Panitia — Cisco Networking Academy',
     organization: 'Cisco Conference (NetAcad) — Politeknik Caltex Riau',
     type: 'Konferensi',
-    period: '2025',
+    period: '2026',
     image: 'assets/images/experiences/cisco-conference.jpg',
     desc:
       'Acara tahunan yang diselenggarakan oleh Cisco Networking Academy (NetAcad) yang dihadiri para instruktur, akademisi, dan praktisi teknologi dari seluruh Indonesia untuk berbagi informasi, pembaruan kurikulum jaringan, serta strategi pengembangan talenta digital guna memperluas wawasan dan jejaring profesional.',
@@ -279,7 +279,7 @@ const committeeGallery = [
   {
     src: 'assets/images/experiences/cisco-conference.jpg',
     title: 'Cisco Conference (NetAcad) — PCR',
-    year: '2025',
+    year: '2026',
   },
 ];
 
