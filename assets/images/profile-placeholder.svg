@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720" role="img" aria-label="Placeholder Foto Profil Salsabilla Dheawan Shenza">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9F1F2"/>
+      <stop offset="55%" stop-color="#F4E6E8"/>
+      <stop offset="100%" stop-color="#EAD2D6"/>
+    </linearGradient>
+    <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7A1A8"/>
+      <stop offset="100%" stop-color="#AD6B74"/>
+    </linearGradient>
+    <linearGradient id="skinSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8E7E5"/>
+      <stop offset="100%" stop-color="#EDD3D0"/>
+    </linearGradient>
+    <clipPath id="archClip">
+      <path d="M50,280 A250,250 0 0,1 550,280 L550,680 L50,680 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="600" height="720" fill="url(#bgGrad)"/>
+
+  <!-- Decorative Soft Circles -->
+  <circle cx="490" cy="120" r="110" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="95" cy="590" r="130" fill="#C98A92" opacity="0.14"/>
+
+  <!-- Subtle Botanical Arc Lines -->
+  <path d="M60,180 C130,110 210,95 270,130" fill="none" stroke="#C98A92" stroke-width="1.5" opacity="0.35"/>
+  <path d="M460,520 C510,460 545,420 565,360" fill="none" stroke="#AD6B74" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Soft Editorial Arch Frame -->
+  <path d="M68,295 A232,232 0 0,1 532,295 L532,665 L68,665 Z" fill="#FFFFFF" opacity="0.55" stroke="#EFE2E4" stroke-width="2"/>
+
+  <!-- Stylized Minimalist Portrait Silhouette (Hijab / Soft Editorial Look) -->
+  <g clip-path="url(#archClip)">
+    <!-- Soft Halo Behind Portrait -->
+    <circle cx="300" cy="275" r="145" fill="#F4E6E8"/>
+
+    <!-- Shoulders / Blazer -->
+    <path d="M125,680 C135,530 200,465 300,465 C400,465 465,530 475,680 Z" fill="url(#roseGrad)"/>
+    <!-- Inner Blouse V-line -->
+    <path d="M242,472 L300,565 L358,472 Z" fill="#FAF7F7" opacity="0.92"/>
+    <!-- Subtle Collar Accent -->
+    <path d="M235,478 L285,565 L258,582 L212,505 Z" fill="#B87680" opacity="0.5"/>
+    <path d="M365,478 L315,565 L342,582 L388,505 Z" fill="#B87680" opacity="0.5"/>
+
+    <!-- Neck -->
+    <rect x="275" y="405" width="50" height="75" rx="22" fill="#E8C9C7"/>
+
+    <!-- Head Silhouette -->
+    <ellipse cx="300" cy="295" rx="88" ry="108" fill="url(#skinSoft)"/>
+
+    <!-- Soft Hair / Drape Framing -->
+    <path d="M206,310 C196,210 238,162 300,162 C362,162 404,210 394,310 C388,370 368,425 352,462 C368,420 375,355 370,295 C365,240 342,215 300,215 C258,215 235,240 230,295 C225,355 232,420 248,462 C232,425 212,370 206,310 Z" fill="#524044"/>
+    <path d="M214,265 C235,220 285,205 335,222 C365,232 382,255 388,280 C372,225 342,185 298,185 C248,185 220,220 214,265 Z" fill="#3D2E31" opacity="0.85"/>
+
+    <!-- Minimal Editorial Facial Hints -->
+    <path d="M262,292 Q272,286 282,292" fill="none" stroke="#6E5F62" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M318,292 Q328,286 338,292" fill="none" stroke="#6E5F62" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M286,348 Q300,360 314,348" fill="none" stroke="#AD6B74" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="256" cy="322" r="12" fill="#C98A92" opacity="0.22"/>
+    <circle cx="344" cy="322" r="12" fill="#C98A92" opacity="0.22"/>
+  </g>
+
+  <!-- Subtle Monogram Badge -->
+  <g transform="translate(300, 615)">
+    <rect x="-112" y="-26" width="224" height="52" rx="26" fill="#FFFFFF" opacity="0.92" stroke="#EFE2E4" stroke-width="1.5"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="2" fill="#2F2628">SALSABILLA D. S.</text>
+  </g>
+
+  <!-- Decorative Sparkles -->
+  <g fill="#C98A92" opacity="0.75">
+    <path d="M120,120 L124,132 L136,136 L124,140 L120,152 L116,140 L104,136 L116,132 Z"/>
+    <path d="M495,215 L498,224 L507,227 L498,230 L495,239 L492,230 L483,227 L492,224 Z"/>
+    <circle cx="105" cy="175" r="4"/>
+    <circle cx="480" cy="195" r="3.5"/>
+  </g>
+</svg>

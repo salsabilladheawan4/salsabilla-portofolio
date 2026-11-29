@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portofolio pribadi Salsabilla Dheawan Shenza, Mahasiswa Semester 5 Sarjana Terapan Teknik Informatika, Politeknik Caltex Riau."
+  />
+  <title>Salsabilla Dheawan Shenza — Portofolio</title>
+
+  <!-- Google Fonts: Playfair Display (Heading) & Plus Jakarta Sans (Body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- =========================================================
+       FLOATING PILL STICKY NAVBAR
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="nav-pill-bar">
+      <!-- Kiri: Inisial / Nama -->
+      <a href="#beranda" class="brand" aria-label="Beranda Salsabilla Dheawan Shenza">
+        <span class="brand-monogram" aria-hidden="true">SD</span>
+        <span class="brand-name">SALSABILLA<span class="brand-dot">.</span></span>
+      </a>
+
+      <!-- Tengah: Navigasi Utama -->
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href="#proyek" class="nav-link" data-section="proyek">Proyek</a></li>
+          <li><a href="#keahlian" class="nav-link" data-section="keahlian">Keahlian</a></li>
+          <li><a href="#pengalaman" class="nav-link" data-section="pengalaman">Pengalaman</a></li>
+          <li><a href="#tentang" class="nav-link" data-section="tentang">Tentang</a></li>
+          <li><a href="#kontak" class="nav-link" data-section="kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <!-- Kanan: CTA + Hamburger Mobile -->
+      <div class="nav-right">
+        <a href="#kontak" class="nav-cta">Hubungi Saya</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer & Backdrop -->
+  <div class="mobile-backdrop" id="mobile-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu navigasi mobile" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <span class="brand-name">SALSABILLA<span class="brand-dot">.</span></span>
+      <button type="button" class="icon-close-btn" id="mobile-close" aria-label="Tutup menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="#proyek" class="mobile-nav-link" data-section="proyek">Proyek</a></li>
+      <li><a href="#keahlian" class="mobile-nav-link" data-section="keahlian">Keahlian</a></li>
+      <li><a href="#pengalaman" class="mobile-nav-link" data-section="pengalaman">Pengalaman</a></li>
+      <li><a href="#tentang" class="mobile-nav-link" data-section="tentang">Tentang</a></li>
+      <li><a href="#kontak" class="mobile-nav-link" data-section="kontak">Kontak</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <a href="#kontak" class="btn btn-primary btn-full mobile-cta">Hubungi Saya</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- =========================================================
+         1. HERO SECTION (LEGA, BERSIH, & TERFOKUS)
+         ========================================================= -->
+    <section class="hero" id="beranda">
+      <div class="hero-rings" aria-hidden="true">
+        <span class="ring ring-1"></span>
+        <span class="ring ring-2"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Kolom Kiri: Teks Ringkas & Jelas -->
+        <div class="hero-content reveal">
+          <p class="eyebrow-text">TEKNIK INFORMATIKA &middot; POLITEKNIK CALTEX RIAU</p>
+
+          <h1 class="hero-title">
+            Halo, saya <span class="text-accent">Salsabilla Dheawan Shenza</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Mahasiswa Semester 5, Program Studi Sarjana Terapan Teknik Informatika.
+            Saya merancang solusi digital yang terstruktur, ramah pengguna, dan estetik — mulai dari
+            pengembangan web, pengelolaan data, UI/UX, hingga media interaktif.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#proyek" class="btn btn-primary">
+              <span>Lihat Proyek</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#kontak" class="btn btn-secondary">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Frame Foto Profil Minimalis Tanpa Elemen Bertumpuk -->
+        <div class="hero-visual reveal reveal-delay-1">
+          <div class="profile-frame">
+            <div class="profile-arch-bg" aria-hidden="true"></div>
+            <figure class="profile-card">
+              <!-- GANTI FOTO PROFIL: Klik tombol "Ganti Foto" di web atau ubah src di bawah -->
+              <img
+                src="assets/images/profile-placeholder.svg"
+                alt="Foto profil Salsabilla Dheawan Shenza"
+                class="profile-image"
+                id="hero-profile-img"
+                width="600"
+                height="720"
+              />
+              <label class="photo-upload-pill profile-upload-btn" title="Upload foto profil dari perangkat Anda">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <span>Ganti Foto</span>
+                <input type="file" id="profile-photo-input" accept="image/*" hidden />
+              </label>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <a href="#proyek" class="scroll-cue" aria-label="Gulir ke daftar proyek">
+        <span>SCROLL</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         2. PROYEK PILIHAN (GRID 2 KOLOM LEGA & MUDAH DIPINDAI)
+         ========================================================= -->
+    <section class="projects section" id="proyek">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <p class="section-eyebrow">PROYEK PILIHAN</p>
+            <h2 class="section-title">Galeri Karya</h2>
+            <p class="section-lead">
+              Enam proyek akademik dari berbagai bidang inti Teknik Informatika.
+              Klik kartu untuk melihat galeri tampilan, detail peran, dan dokumen proyek.
+            </p>
+          </div>
+
+          <!-- Filter Kategori Ringkas -->
+          <div class="filter-bar" role="group" aria-label="Filter kategori proyek">
+            <button type="button" class="filter-btn is-active" data-filter="Semua" aria-pressed="true">
+              Semua
+            </button>
+            <button type="button" class="filter-btn" data-filter="Web Dev" aria-pressed="false">
+              Web Dev
+            </button>
+            <button type="button" class="filter-btn" data-filter="Data" aria-pressed="false">
+              Data
+            </button>
+            <button type="button" class="filter-btn" data-filter="UI/UX" aria-pressed="false">
+              UI/UX
+            </button>
+            <button type="button" class="filter-btn" data-filter="Game & Animasi" aria-pressed="false">
+              Game &amp; Animasi
+            </button>
+          </div>
+        </div>
+
+        <!-- Showcase Proyek Horizontal (Ke Samping ala Referensi) -->
+        <div class="projects-carousel reveal" id="projects-carousel" aria-live="polite">
+          <div class="carousel-stage-wrap">
+            <button
+              type="button"
+              class="carousel-arrow carousel-arrow-prev"
+              id="carousel-prev"
+              aria-label="Proyek sebelumnya"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <div class="carousel-stage" id="carousel-stage"></div>
+
+            <button
+              type="button"
+              class="carousel-arrow carousel-arrow-next"
+              id="carousel-next"
+              aria-label="Proyek berikutnya"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Info Ringkas Proyek Aktif di Bawah Carousel -->
+          <div class="carousel-info" id="carousel-info"></div>
+
+          <!-- Indikator Slide (Titik + Nomor) -->
+          <div class="carousel-footer" id="carousel-footer">
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Pilih proyek"></div>
+            <span class="carousel-counter" id="carousel-counter"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. KEAHLIAN (LAYOUT ASIMETRIS 2 KOLOM ALA REFERENSI)
+         ========================================================= -->
+    <section class="skills section" id="keahlian">
+      <div class="container">
+        <div class="skills-layout">
+          <!-- Kiri: Ringkasan & Tools Inti -->
+          <div class="skills-intro reveal">
+            <p class="section-eyebrow">KEAHLIAN &amp; KAPABILITAS</p>
+            <h2 class="section-title">Apa yang Saya Kerjakan</h2>
+            <p class="section-lead">
+              Keahlian lintas disiplin yang saya pelajari melalui mata kuliah bengkel,
+              proyek tim, dan eksplorasi mandiri hingga semester 5.
+            </p>
+
+            <div class="core-tools-block">
+              <p class="micro-label">PERANGKAT &amp; TEKNOLOGI UTAMA</p>
+              <ul class="pill-group core-tools-list" aria-label="Teknologi utama">
+                <li class="tool-chip">HTML5 &amp; CSS3</li>
+                <li class="tool-chip">Tailwind CSS</li>
+                <li class="tool-chip">JavaScript</li>
+                <li class="tool-chip">PHP &amp; Laravel</li>
+                <li class="tool-chip">SQL &amp; MySQL</li>
+                <li class="tool-chip">Pentaho / BI</li>
+                <li class="tool-chip">Figma</li>
+                <li class="tool-chip">RPG Maker MV</li>
+                <li class="tool-chip">Blender 3D</li>
+                <li class="tool-chip">Git &amp; Vercel</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Kanan: 4 Kartu Bidang Bernomor (01–04) yang Rapi & Lega -->
+          <div class="skills-cards reveal reveal-delay-1">
+            <article class="capability-card">
+              <div class="capability-top">
+                <span class="capability-num">01</span>
+                <span class="capability-kicker">WEB DEVELOPMENT</span>
+              </div>
+              <h3 class="capability-title">Pengembangan Web &amp; Sistem</h3>
+              <p class="capability-desc">
+                Membangun aplikasi web responsif, sistem operasional berbasis RBAC, serta integrasi API yang terstruktur.
+              </p>
+              <ul class="pill-group capability-pills">
+                <li class="skill-pill">Laravel / PHP</li>
+                <li class="skill-pill">Tailwind CSS</li>
+                <li class="skill-pill">JavaScript ES6+</li>
+                <li class="skill-pill">REST API</li>
+              </ul>
+            </article>
+
+            <article class="capability-card">
+              <div class="capability-top">
+                <span class="capability-num">02</span>
+                <span class="capability-kicker">DATA &amp; WAREHOUSE</span>
+              </div>
+              <h3 class="capability-title">Rekayasa Data &amp; Analitik</h3>
+              <p class="capability-desc">
+                Merancang skema dimensional Star Schema, pipeline ETL, hingga dashboard Business Intelligence.
+              </p>
+              <ul class="pill-group capability-pills">
+                <li class="skill-pill">SQL &amp; MySQL</li>
+                <li class="skill-pill">Star Schema</li>
+                <li class="skill-pill">ETL Pipeline</li>
+                <li class="skill-pill">Power BI</li>
+              </ul>
+            </article>
+
+            <article class="capability-card">
+              <div class="capability-top">
+                <span class="capability-num">03</span>
+                <span class="capability-kicker">UI/UX DESIGN</span>
+              </div>
+              <h3 class="capability-title">Desain Antarmuka &amp; Riset UX</h3>
+              <p class="capability-desc">
+                Menerjemahkan kebutuhan pengguna menjadi wireframe, design system, prototipe interaktif, dan uji usability.
+              </p>
+              <ul class="pill-group capability-pills">
+                <li class="skill-pill">Figma</li>
+                <li class="skill-pill">Wireframing</li>
+                <li class="skill-pill">Prototyping</li>
+                <li class="skill-pill">Usability Testing</li>
+              </ul>
+            </article>
+
+            <article class="capability-card">
+              <div class="capability-top">
+                <span class="capability-num">04</span>
+                <span class="capability-kicker">GAME &amp; ANIMATION</span>
+              </div>
+              <h3 class="capability-title">Game Naratif &amp; Animasi</h3>
+              <p class="capability-desc">
+                Mengembangkan permainan edukasi 2D berbasis cerita, perancangan peta &amp; event, serta animasi komputer.
+              </p>
+              <ul class="pill-group capability-pills">
+                <li class="skill-pill">RPG Maker MV</li>
+                <li class="skill-pill">Level Design</li>
+                <li class="skill-pill">Blender 3D</li>
+                <li class="skill-pill">Storyboarding</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PENGALAMAN & KEPANITIAAN (SUPER RINGKAS · TAB HORIZONTAL)
+         ========================================================= -->
+    <section class="experience section" id="pengalaman">
+      <div class="container">
+        <div class="section-head-split exp-head reveal">
+          <div>
+            <p class="section-eyebrow">PENGALAMAN &amp; KEPANITIAAN</p>
+            <h2 class="section-title">Kepanitiaan &amp; Konferensi</h2>
+          </div>
+
+          <div class="exp-filter-bar" role="group" aria-label="Filter kategori pengalaman">
+            <button type="button" class="exp-filter-btn is-active" data-exp-filter="Semua" aria-pressed="true">
+              Semua
+            </button>
+            <button type="button" class="exp-filter-btn" data-exp-filter="Kepanitiaan" aria-pressed="false">
+              Kepanitiaan
+            </button>
+            <button type="button" class="exp-filter-btn" data-exp-filter="Konferensi" aria-pressed="false">
+              Konferensi
+            </button>
+          </div>
+        </div>
+
+        <div class="exp-compact-wrap reveal">
+          <!-- Baris Tab Horizontal Ringkas -->
+          <div class="exp-tabs-bar">
+            <div class="experience-list" id="experience-list" role="tablist" aria-label="Daftar pengalaman"></div>
+            <div class="exp-nav-arrows">
+              <button type="button" class="exp-arrow-btn" id="exp-prev" aria-label="Pengalaman sebelumnya">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="exp-arrow-btn" id="exp-next" aria-label="Pengalaman berikutnya">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 1 Kartu Horizontal Ringkas: Foto/Upload di Kiri, Detail di Kanan -->
+          <article class="experience-preview" id="experience-preview" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. TENTANG SAYA (PROFIL RINGKAS, METRIK, & FOKUS SAAT INI)
+         ========================================================= -->
+    <section class="about section" id="tentang">
+      <div class="container">
+        <div class="about-header reveal">
+          <p class="section-eyebrow">TENTANG SAYA</p>
+          <h2 class="section-title">Terstruktur dalam Logika. Lembut dalam Estetika.</h2>
+        </div>
+
+        <!-- Baris Utama: Avatar + Nama + Metrik + Bio Singkat -->
+        <div class="about-profile-row reveal">
+          <div class="about-avatar">
+            <img
+              src="assets/images/profile-placeholder.svg"
+              alt="Potret Salsabilla Dheawan Shenza"
+              id="about-profile-img"
+              width="140"
+              height="140"
+            />
+          </div>
+
+          <div class="about-bio-col">
+            <div class="about-identity">
+              <h3 class="about-name">Salsabilla Dheawan Shenza</h3>
+              <span class="about-badge">D4 Teknik Informatika</span>
+            </div>
+
+            <div class="about-metrics">
+              <div class="metric">
+                <span class="metric-label">SEMESTER</span>
+                <span class="metric-value">5</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">PROYEK</span>
+                <span class="metric-value">6+</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">KAMPUS</span>
+                <span class="metric-value">Politeknik Caltex Riau</span>
+              </div>
+            </div>
+
+            <p class="about-bio-text">
+              Saya adalah mahasiswa Semester 5 Program Studi Sarjana Terapan Teknik Informatika di
+              Politeknik Caltex Riau, Pekanbaru. Terbiasa belajar melalui proyek bengkel berbasis studi
+              kasus nyata, saya memadukan ketelitian struktur kode dengan tampilan antarmuka yang bersih,
+              hangat, dan mudah dipahami pengguna.
+            </p>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <!-- Baris Bawah: Fokus Saat Ini & Karakter Kerja -->
+        <div class="about-bottom-row reveal">
+          <div class="currently-col">
+            <p class="micro-label">FOKUS SAAT INI</p>
+            <ul class="currently-list">
+              <li>
+                <span class="currently-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </span>
+                <span><strong>Membangun:</strong> Aplikasi Web &amp; Sistem Operasional</span>
+              </li>
+              <li>
+                <span class="currently-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  </svg>
+                </span>
+                <span><strong>Mendalami:</strong> Data Warehouse, ETL &amp; UI/UX Design</span>
+              </li>
+              <li>
+                <span class="currently-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </span>
+                <span><strong>Mengeksplorasi:</strong> Game Edukasi Interaktif &amp; Animasi</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="traits-col">
+            <p class="micro-label">GAYA KERJA</p>
+            <div class="traits-grid">
+              <div class="trait-card">
+                <span class="trait-tag">KARAKTER</span>
+                <p class="trait-name">Detail-Oriented</p>
+              </div>
+              <div class="trait-card">
+                <span class="trait-tag">KARAKTER</span>
+                <p class="trait-name">Kolaboratif</p>
+              </div>
+              <div class="trait-card">
+                <span class="trait-tag">KARAKTER</span>
+                <p class="trait-name">Adaptif</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. KONTAK & FOOTER (ASIMETRIS 2 KOLOM ALA REFERENSI)
+         ========================================================= -->
+    <section class="contact section" id="kontak">
+      <div class="container">
+        <div class="contact-layout">
+          <!-- Kiri: Ajakan Kolaborasi -->
+          <div class="contact-intro reveal">
+            <p class="section-eyebrow">MARI TERHUBUNG</p>
+            <h2 class="contact-headline">
+              Mari Bekerja<br />
+              <span class="text-accent">Sama.</span>
+            </h2>
+            <p class="contact-lead">
+              Terbuka untuk peluang magang (kerja praktik), kolaborasi proyek web,
+              pengolahan data, maupun perancangan UI/UX.
+            </p>
+            <!-- GANTI ALAMAT EMAIL ANDA DI SINI -->
+            <a href="mailto:salsabilladheawanshenz@gmail.com" class="btn btn-primary">
+              <span>Kirim Email</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Kanan: 3 Kartu Kontak Bernomor (01–03) -->
+          <!-- =====================================================
+               LINK KONTAK PRIBADI SALSABILLA DHEAWAN SHENZA
+               ===================================================== -->
+          <div class="contact-cards reveal reveal-delay-1">
+            <!-- 01 EMAIL -->
+            <a href="mailto:salsabilladheawanshenz@gmail.com" class="contact-row-card">
+              <span class="contact-icon-tile" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <span class="contact-row-info">
+                <span class="contact-row-label">EMAIL</span>
+                <span class="contact-row-value">salsabilladheawanshenz@gmail.com</span>
+              </span>
+              <span class="contact-row-meta">
+                <span class="contact-row-num">01</span>
+                <span class="contact-row-arrow" aria-hidden="true">&nearr;</span>
+              </span>
+            </a>
+
+            <!-- 02 GITHUB -->
+            <a
+              href="https://github.com/salsabilladheawan4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-row-card"
+            >
+              <span class="contact-icon-tile" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+              </span>
+              <span class="contact-row-info">
+                <span class="contact-row-label">GITHUB</span>
+                <span class="contact-row-value">github.com/salsabilladheawan4</span>
+              </span>
+              <span class="contact-row-meta">
+                <span class="contact-row-num">02</span>
+                <span class="contact-row-arrow" aria-hidden="true">&nearr;</span>
+              </span>
+            </a>
+
+            <!-- 03 LINKEDIN -->
+            <a
+              href="https://www.linkedin.com/in/salsabilla-dheawan/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-row-card"
+            >
+              <span class="contact-icon-tile" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </span>
+              <span class="contact-row-info">
+                <span class="contact-row-label">LINKEDIN</span>
+                <span class="contact-row-value">linkedin.com/in/salsabilla-dheawan</span>
+              </span>
+              <span class="contact-row-meta">
+                <span class="contact-row-num">03</span>
+                <span class="contact-row-arrow" aria-hidden="true">&nearr;</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER MINIMALIS
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>TERBUKA UNTUK KOLABORASI &amp; MAGANG</span>
+        </div>
+        <p class="footer-copy">
+          &copy; 2026 <strong>Salsabilla Dheawan Shenza</strong>. Seluruh hak cipta dilindungi.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tombol Floating Back-to-Top -->
+  <a href="#beranda" class="back-to-top" id="back-to-top" aria-label="Kembali ke atas">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </a>
+
+  <!-- =========================================================
+       MODAL DETAIL PROYEK (DENGAN GALERI & PROPOSAL PDF)
+       ========================================================= -->
+  <div
+    class="modal-overlay"
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog" role="document">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Tutup detail proyek">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-media">
+        <img src="" alt="" id="modal-image" />
+
+        <!-- Kontrol Navigasi Galeri (hanya tampil jika proyek memiliki > 1 screenshot) -->
+        <div class="modal-gallery-controls" id="modal-gallery-controls" hidden>
+          <button type="button" class="gallery-nav-btn gallery-prev" id="gallery-prev" aria-label="Gambar sebelumnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="gallery-nav-btn gallery-next" id="gallery-next" aria-label="Gambar berikutnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+          <div class="gallery-caption-bar">
+            <span class="gallery-caption" id="gallery-caption"></span>
+            <span class="gallery-counter" id="gallery-counter"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strip Thumbnail Galeri -->
+      <div class="modal-thumbs" id="modal-thumbs" role="tablist" aria-label="Galeri tampilan proyek" hidden></div>
+
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="badge-category" id="modal-category"></span>
+          <span class="modal-subtitle" id="modal-course"></span>
+        </div>
+
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-description" id="modal-description"></p>
+
+        <div class="modal-role-box">
+          <span class="modal-section-label">Peran &amp; Kontribusi</span>
+          <p class="modal-role" id="modal-role"></p>
+        </div>
+
+        <div class="modal-tech-block">
+          <span class="modal-section-label">Teknologi yang Digunakan</span>
+          <ul class="pill-group modal-tech-list" id="modal-tech"></ul>
+        </div>
+
+        <div class="modal-actions">
+          <a
+            href="#"
+            id="modal-doc-view"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+            hidden
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>Baca Proposal (PDF)</span>
+          </a>
+
+          <a
+            href="#"
+            id="modal-doc-download"
+            download
+            class="btn btn-secondary"
+            hidden
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Unduh Proposal</span>
+          </a>
+
+          <a
+            href="#"
+            id="modal-github"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+            <span>Lihat di GitHub</span>
+          </a>
+
+          <a
+            href="#"
+            id="modal-demo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>Live Demo</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Interaktif -->
+  <script src="js/script.js"></script>
+</body>
+</html>

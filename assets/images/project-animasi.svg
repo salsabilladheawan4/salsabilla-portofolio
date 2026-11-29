@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Thumbnail Proyek Animasi Komputer 1">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF4F5"/>
+      <stop offset="100%" stop-color="#EEDADF"/>
+    </linearGradient>
+    <linearGradient id="stage5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E9EB"/>
+      <stop offset="100%" stop-color="#E7C9CE"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg5)"/>
+  <circle cx="670" cy="88" r="105" fill="#FFFFFF" opacity="0.45"/>
+
+  <!-- Viewport Frame -->
+  <g transform="translate(88, 56)">
+    <rect x="0" y="0" width="624" height="340" rx="22" fill="#FFFFFF" stroke="#EFE2E4" stroke-width="2"/>
+
+    <!-- Stage Preview Canvas -->
+    <rect x="22" y="22" width="580" height="202" rx="16" fill="url(#stage5)"/>
+    <!-- Perspective Floor Grid -->
+    <g stroke="#AD6B74" stroke-width="1" opacity="0.22">
+      <line x1="22" y1="184" x2="602" y2="184"/>
+      <line x1="80" y1="224" x2="210" y2="152"/>
+      <line x1="220" y1="224" x2="280" y2="152"/>
+      <line x1="360" y1="224" x2="345" y2="152"/>
+      <line x1="500" y1="224" x2="420" y2="152"/>
+    </g>
+
+    <!-- Motion Arc & Keyframe Spheres (Squash & Stretch Principle) -->
+    <path d="M126,162 Q216,40 310,164 Q392,70 486,144" fill="none" stroke="#AD6B74" stroke-width="2.5" stroke-dasharray="6 6"/>
+
+    <!-- Ghost Frames -->
+    <circle cx="126" cy="162" r="18" fill="#C98A92" opacity="0.28"/>
+    <ellipse cx="216" cy="100" rx="22" ry="18" fill="#C98A92" opacity="0.48"/>
+    <ellipse cx="310" cy="164" rx="28" ry="16" fill="#C98A92" opacity="0.65"/>
+    <ellipse cx="394" cy="108" rx="20" ry="24" fill="#C98A92" opacity="0.82"/>
+
+    <!-- Hero Animated 3D-feel Sphere -->
+    <circle cx="486" cy="138" r="30" fill="#AD6B74"/>
+    <circle cx="475" cy="126" r="9" fill="#FFFFFF" opacity="0.55"/>
+
+    <!-- Play Button Badge -->
+    <circle cx="562" cy="56" r="18" fill="#FFFFFF" opacity="0.9"/>
+    <polygon points="557,49 557,63 570,56" fill="#AD6B74"/>
+
+    <!-- Animation Timeline Panel -->
+    <rect x="22" y="240" width="580" height="80" rx="14" fill="#FAF7F7" stroke="#EFE2E4"/>
+    <!-- Playhead -->
+    <line x1="322" y1="240" x2="322" y2="320" stroke="#AD6B74" stroke-width="2"/>
+    <polygon points="315,240 329,240 322,250" fill="#AD6B74"/>
+
+    <!-- Track 1 -->
+    <rect x="40" y="258" width="90" height="10" rx="5" fill="#6E5F62" opacity="0.45"/>
+    <line x1="150" y1="263" x2="578" y2="263" stroke="#EFE2E4" stroke-width="2"/>
+    <rect x="190" y="257" width="12" height="12" rx="2" transform="rotate(45 196 263)" fill="#C98A92"/>
+    <rect x="316" y="257" width="12" height="12" rx="2" transform="rotate(45 322 263)" fill="#AD6B74"/>
+    <rect x="448" y="257" width="12" height="12" rx="2" transform="rotate(45 454 263)" fill="#C98A92"/>
+
+    <!-- Track 2 -->
+    <rect x="40" y="288" width="76" height="10" rx="5" fill="#6E5F62" opacity="0.35"/>
+    <line x1="150" y1="293" x2="578" y2="293" stroke="#EFE2E4" stroke-width="2"/>
+    <rect x="242" y="287" width="12" height="12" rx="2" transform="rotate(45 248 293)" fill="#D9A3AA"/>
+    <rect x="380" y="287" width="12" height="12" rx="2" transform="rotate(45 386 293)" fill="#C98A92"/>
+    <rect x="514" y="287" width="12" height="12" rx="2" transform="rotate(45 520 293)" fill="#AD6B74"/>
+  </g>
+
+  <rect x="32" y="24" width="150" height="30" rx="15" fill="#FFFFFF" opacity="0.92" stroke="#EFE2E4"/>
+  <text x="107" y="44" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#AD6B74">2D / 3D MOTION</text>
+</svg>

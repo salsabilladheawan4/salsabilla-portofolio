@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Thumbnail Proyek Bengkel Pemrograman Framework 2">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F7EAEB"/>
+      <stop offset="100%" stop-color="#FAF7F7"/>
+    </linearGradient>
+    <linearGradient id="rose2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D49BA2"/>
+      <stop offset="100%" stop-color="#AD6B74"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg2)"/>
+  <circle cx="140" cy="80" r="110" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="690" cy="380" r="130" fill="#C98A92" opacity="0.16"/>
+
+  <!-- Left Frontend Panel -->
+  <g transform="translate(76, 68)">
+    <rect x="0" y="0" width="370" height="314" rx="20" fill="#FFFFFF" stroke="#EFE2E4" stroke-width="2"/>
+    <rect x="24" y="24" width="120" height="14" rx="7" fill="#2F2628" opacity="0.8"/>
+    <rect x="288" y="20" width="58" height="22" rx="11" fill="#F4E6E8"/>
+
+    <!-- Feature Hero Block -->
+    <rect x="24" y="58" width="322" height="102" rx="16" fill="#FAF7F7" stroke="#EFE2E4"/>
+    <circle cx="68" cy="109" r="24" fill="url(#rose2)"/>
+    <rect x="108" y="90" width="140" height="12" rx="6" fill="#2F2628" opacity="0.75"/>
+    <rect x="108" y="112" width="195" height="10" rx="5" fill="#6E5F62" opacity="0.45"/>
+
+    <!-- Mini Component Cards -->
+    <rect x="24" y="178" width="152" height="112" rx="14" fill="#F4E6E8" opacity="0.7"/>
+    <rect x="40" y="196" width="70" height="10" rx="5" fill="#AD6B74"/>
+    <rect x="40" y="216" width="110" height="8" rx="4" fill="#6E5F62" opacity="0.4"/>
+    <rect x="40" y="232" width="90" height="8" rx="4" fill="#6E5F62" opacity="0.35"/>
+    <rect x="40" y="254" width="66" height="20" rx="10" fill="#FFFFFF"/>
+
+    <rect x="194" y="178" width="152" height="112" rx="14" fill="#FAF7F7" stroke="#EFE2E4"/>
+    <rect x="210" y="196" width="76" height="10" rx="5" fill="#C98A92"/>
+    <rect x="210" y="216" width="106" height="8" rx="4" fill="#6E5F62" opacity="0.4"/>
+    <rect x="210" y="232" width="84" height="8" rx="4" fill="#6E5F62" opacity="0.35"/>
+    <rect x="210" y="254" width="66" height="20" rx="10" fill="url(#rose2)"/>
+  </g>
+
+  <!-- Connection Nodes -->
+  <path d="M446,225 L502,225" stroke="#C98A92" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <circle cx="474" cy="225" r="14" fill="#FFFFFF" stroke="#C98A92" stroke-width="2"/>
+  <circle cx="474" cy="225" r="5" fill="#AD6B74"/>
+
+  <!-- Right API & JSON Panel -->
+  <g transform="translate(502, 92)">
+    <rect x="0" y="0" width="222" height="266" rx="20" fill="#2F2628"/>
+    <circle cx="24" cy="24" r="5" fill="#C98A92"/>
+    <circle cx="40" cy="24" r="5" fill="#E3B3B9"/>
+    <circle cx="56" cy="24" r="5" fill="#6E5F62"/>
+
+    <rect x="24" y="54" width="72" height="20" rx="10" fill="#C98A92" opacity="0.35"/>
+    <text x="60" y="68" text-anchor="middle" font-family="monospace" font-size="10" fill="#F4E6E8">REST API</text>
+
+    <!-- Stylized Code Lines -->
+    <rect x="24" y="92" width="110" height="8" rx="4" fill="#F4E6E8" opacity="0.85"/>
+    <rect x="38" y="112" width="142" height="8" rx="4" fill="#C98A92" opacity="0.9"/>
+    <rect x="38" y="132" width="116" height="8" rx="4" fill="#EFE2E4" opacity="0.55"/>
+    <rect x="38" y="152" width="152" height="8" rx="4" fill="#EFE2E4" opacity="0.55"/>
+    <rect x="38" y="172" width="96" height="8" rx="4" fill="#C98A92" opacity="0.75"/>
+    <rect x="24" y="192" width="70" height="8" rx="4" fill="#F4E6E8" opacity="0.85"/>
+
+    <rect x="24" y="220" width="174" height="24" rx="12" fill="#AD6B74" opacity="0.45"/>
+    <text x="111" y="236" text-anchor="middle" font-family="monospace" font-size="11" fill="#FAF7F7">200 OK · JSON</text>
+  </g>
+
+  <rect x="32" y="24" width="144" height="30" rx="15" fill="#FFFFFF" opacity="0.92" stroke="#EFE2E4"/>
+  <text x="104" y="44" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#AD6B74">FULLSTACK · API</text>
+</svg>

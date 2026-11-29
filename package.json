@@ -1,0 +1,9 @@
+{
+  "name": "web-portofolio-salsabilla",
+  "version": "1.0.0",
+  "description": "Website portofolio pribadi Salsabilla Dheawan Shenza",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js"
+  }
+}

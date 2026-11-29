@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Thumbnail Proyek Interaksi Manusia dan Komputer">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9F1F2"/>
+      <stop offset="100%" stop-color="#F3E2E5"/>
+    </linearGradient>
+    <linearGradient id="phoneAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D49BA2"/>
+      <stop offset="100%" stop-color="#AD6B74"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg4)"/>
+  <!-- Subtle Design Grid -->
+  <g stroke="#C98A92" stroke-width="1" opacity="0.12">
+    <line x1="100" y1="0" x2="100" y2="450"/>
+    <line x1="200" y1="0" x2="200" y2="450"/>
+    <line x1="300" y1="0" x2="300" y2="450"/>
+    <line x1="400" y1="0" x2="400" y2="450"/>
+    <line x1="500" y1="0" x2="500" y2="450"/>
+    <line x1="600" y1="0" x2="600" y2="450"/>
+    <line x1="700" y1="0" x2="700" y2="450"/>
+    <line x1="0" y1="150" x2="800" y2="150"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+  </g>
+
+  <!-- Mobile Screen 1 (Wireframe / Flow) -->
+  <g transform="translate(132, 72)">
+    <rect x="0" y="0" width="166" height="314" rx="28" fill="#FFFFFF" stroke="#EFE2E4" stroke-width="2.5"/>
+    <rect x="54" y="14" width="58" height="8" rx="4" fill="#EFE2E4"/>
+    <rect x="20" y="42" width="126" height="86" rx="16" fill="#F4E6E8"/>
+    <circle cx="83" cy="85" r="22" fill="#FFFFFF" opacity="0.8"/>
+    <rect x="20" y="146" width="90" height="10" rx="5" fill="#2F2628" opacity="0.75"/>
+    <rect x="20" y="166" width="126" height="8" rx="4" fill="#6E5F62" opacity="0.4"/>
+    <rect x="20" y="182" width="108" height="8" rx="4" fill="#6E5F62" opacity="0.35"/>
+    <rect x="20" y="212" width="126" height="36" rx="18" fill="url(#phoneAccent)"/>
+    <rect x="20" y="260" width="126" height="32" rx="16" fill="#FAF7F7" stroke="#EFE2E4"/>
+  </g>
+
+  <!-- Prototype Connector Line -->
+  <path d="M298,230 C330,230 330,175 362,175" fill="none" stroke="#AD6B74" stroke-width="2.2" stroke-dasharray="5 5"/>
+  <circle cx="298" cy="230" r="5" fill="#AD6B74"/>
+  <polygon points="356,169 356,181 366,175" fill="#AD6B74"/>
+
+  <!-- Mobile Screen 2 (High Fidelity UI) -->
+  <g transform="translate(366, 54)">
+    <rect x="0" y="0" width="174" height="342" rx="30" fill="#FFFFFF" stroke="#C98A92" stroke-width="2"/>
+    <rect x="58" y="14" width="58" height="8" rx="4" fill="#EFE2E4"/>
+
+    <rect x="20" y="40" width="134" height="114" rx="18" fill="url(#phoneAccent)"/>
+    <rect x="34" y="60" width="76" height="12" rx="6" fill="#FFFFFF" opacity="0.95"/>
+    <rect x="34" y="82" width="96" height="8" rx="4" fill="#FFFFFF" opacity="0.65"/>
+    <rect x="34" y="110" width="62" height="24" rx="12" fill="#FFFFFF"/>
+
+    <rect x="20" y="172" width="60" height="68" rx="14" fill="#FAF7F7" stroke="#EFE2E4"/>
+    <circle cx="50" cy="198" r="14" fill="#F4E6E8"/>
+    <rect x="32" y="220" width="36" height="8" rx="4" fill="#6E5F62" opacity="0.45"/>
+
+    <rect x="94" y="172" width="60" height="68" rx="14" fill="#FAF7F7" stroke="#EFE2E4"/>
+    <circle cx="124" cy="198" r="14" fill="#F4E6E8"/>
+    <rect x="106" y="220" width="36" height="8" rx="4" fill="#6E5F62" opacity="0.45"/>
+
+    <rect x="20" y="256" width="134" height="62" rx="14" fill="#FAF7F7" stroke="#EFE2E4"/>
+    <rect x="36" y="274" width="84" height="10" rx="5" fill="#2F2628" opacity="0.72"/>
+    <rect x="36" y="294" width="102" height="8" rx="4" fill="#6E5F62" opacity="0.38"/>
+  </g>
+
+  <!-- Right Swatch & Usability Card -->
+  <g transform="translate(574, 102)">
+    <rect x="0" y="0" width="154" height="116" rx="18" fill="#FFFFFF" stroke="#EFE2E4" stroke-width="2"/>
+    <text x="18" y="28" font-family="sans-serif" font-size="11" font-weight="600" fill="#6E5F62">DESIGN SYSTEM</text>
+    <circle cx="34" cy="64" r="16" fill="#C98A92"/>
+    <circle cx="77" cy="64" r="16" fill="#F4E6E8" stroke="#EFE2E4"/>
+    <circle cx="120" cy="64" r="16" fill="#2F2628"/>
+    <rect x="18" y="92" width="118" height="8" rx="4" fill="#EFE2E4"/>
+
+    <rect x="0" y="134" width="154" height="106" rx="18" fill="#FFFFFF" stroke="#EFE2E4" stroke-width="2"/>
+    <text x="18" y="162" font-family="sans-serif" font-size="11" font-weight="600" fill="#6E5F62">SUS SCORE</text>
+    <text x="18" y="204" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#AD6B74">88.5</text>
+    <rect x="18" y="218" width="118" height="8" rx="4" fill="#F4E6E8"/>
+    <rect x="18" y="218" width="102" height="8" rx="4" fill="#C98A92"/>
+  </g>
+
+  <rect x="32" y="24" width="150" height="30" rx="15" fill="#FFFFFF" opacity="0.92" stroke="#EFE2E4"/>
+  <text x="107" y="44" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#AD6B74">UX RESEARCH · UI</text>
+</svg>
