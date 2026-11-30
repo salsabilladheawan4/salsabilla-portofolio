@@ -128,23 +128,14 @@
           <div class="profile-frame">
             <div class="profile-arch-bg" aria-hidden="true"></div>
             <figure class="profile-card">
-              <!-- GANTI FOTO PROFIL: Klik tombol "Ganti Foto" di web atau ubah src di bawah -->
+              <!-- GANTI FOTO PROFIL: Ubah src ke foto Anda di folder assets/images/ -->
               <img
                 src="assets/images/profile-placeholder.svg"
                 alt="Foto profil Salsabilla Dheawan Shenza"
                 class="profile-image"
-                id="hero-profile-img"
                 width="600"
                 height="720"
               />
-              <label class="photo-upload-pill profile-upload-btn" title="Upload foto profil dari perangkat Anda">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                  <circle cx="12" cy="13" r="4"></circle>
-                </svg>
-                <span>Ganti Foto</span>
-                <input type="file" id="profile-photo-input" accept="image/*" hidden />
-              </label>
             </figure>
           </div>
         </div>
@@ -379,7 +370,7 @@
             </div>
           </div>
 
-          <!-- 1 Kartu Horizontal Ringkas: Foto/Upload di Kiri, Detail di Kanan -->
+          <!-- 1 Kartu Horizontal Ringkas: Foto di Kiri, Detail di Kanan -->
           <article class="experience-preview" id="experience-preview" aria-live="polite"></article>
 
           <!-- Galeri Kumpulan Foto Kepanitiaan -->
@@ -389,13 +380,6 @@
                 <p class="micro-label doc-gallery-label">GALERI DOKUMENTASI KEPANITIAAN</p>
                 <p class="doc-gallery-sub">Klik foto untuk memperbesar dokumentasi kegiatan.</p>
               </div>
-              <label class="doc-add-btn" aria-label="Tambah foto dokumentasi" title="Tambah foto dokumentasi dari perangkat Anda">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-                <input type="file" id="doc-gallery-input" accept="image/*" multiple hidden />
-              </label>
             </div>
             <div class="doc-gallery-grid" id="doc-gallery-grid"></div>
           </div>
@@ -419,7 +403,6 @@
             <img
               src="assets/images/profile-placeholder.svg"
               alt="Potret Salsabilla Dheawan Shenza"
-              id="about-profile-img"
               width="140"
               height="140"
             />

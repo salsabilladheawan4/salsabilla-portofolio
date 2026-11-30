@@ -286,7 +286,17 @@ const committeeGallery = [
 /* ============================================================================
  * 2. INISIALISASI DOM & STATE
  * ============================================================================ */
+// Pastikan setiap kali halaman dimuat/di-refresh selalu mulai bersih dari paling atas
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
   const siteHeader = document.getElementById('site-header');
   const projectsCarousel = document.getElementById('projects-carousel');
   const carouselStage = document.getElementById('carousel-stage');
@@ -318,10 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalGithub = document.getElementById('modal-github');
   const modalDemo = document.getElementById('modal-demo');
 
-  // Elemen Upload Foto Profil & Pengalaman
-  const heroProfileImg = document.getElementById('hero-profile-img');
-  const aboutProfileImg = document.getElementById('about-profile-img');
-  const profilePhotoInput = document.getElementById('profile-photo-input');
+  // Elemen Pengalaman & Kepanitiaan
   const experienceList = document.getElementById('experience-list');
   const experiencePreview = document.getElementById('experience-preview');
   const expFilterButtons = document.querySelectorAll('.exp-filter-btn');
@@ -330,7 +337,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Elemen Galeri Foto Kepanitiaan & Lightbox
   const docGalleryGrid = document.getElementById('doc-gallery-grid');
-  const docGalleryInput = document.getElementById('doc-gallery-input');
   const photoLightbox = document.getElementById('photo-lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
@@ -574,94 +580,23 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProjects('Semua', false);
 
   /* ==========================================================================
-   * 3B. UTILITAS UPLOAD FOTO DARI PERANGKAT (KOMPRESI + LOCALSTORAGE)
-   * ========================================================================== */
-  const STORAGE_PROFILE_KEY = 'salsabilla_custom_profile_photo';
-  const STORAGE_EXP_PREFIX = 'salsabilla_custom_exp_photo_';
-
-  function compressImageFile(file, maxWidth = 1100, quality = 0.82) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
-      reader.onload = () => {
-        const img = new Image();
-        img.onerror = () => reject(new Error('Format gambar tidak valid.'));
-        img.onload = () => {
-          const scale = Math.min(1, maxWidth / img.width);
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  function safeStorageGet(key) {
-    try {
-      return window.localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  }
-
-  function safeStorageSet(key, value) {
-    try {
-      window.localStorage.setItem(key, value);
-    } catch {
-      // Abaikan jika penyimpanan browser penuh
-    }
-  }
-
-  function safeStorageRemove(key) {
-    try {
-      window.localStorage.removeItem(key);
-    } catch {
-      // Abaikan
-    }
-  }
-
-  // Terapkan foto profil tersimpan jika ada
-  const savedProfilePhoto = safeStorageGet(STORAGE_PROFILE_KEY);
-  if (savedProfilePhoto) {
-    if (heroProfileImg) heroProfileImg.src = savedProfilePhoto;
-    if (aboutProfileImg) aboutProfileImg.src = savedProfilePhoto;
-  }
-
-  if (profilePhotoInput) {
-    profilePhotoInput.addEventListener('change', async (event) => {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      try {
-        const dataUrl = await compressImageFile(file, 900, 0.86);
-        if (heroProfileImg) heroProfileImg.src = dataUrl;
-        if (aboutProfileImg) aboutProfileImg.src = dataUrl;
-        safeStorageSet(STORAGE_PROFILE_KEY, dataUrl);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        profilePhotoInput.value = '';
-      }
-    });
-  }
-
-  /* ==========================================================================
-   * 3C. RENDER PENGALAMAN & KEPANITIAAN (RINGKAS · TAB HORIZONTAL + UPLOAD)
+   * 3B. RENDER PENGALAMAN & KEPANITIAAN (RINGKAS · TAB HORIZONTAL)
    * ========================================================================== */
   let activeExpCategory = 'Semua';
   let filteredExperiences = [...experiences];
   let activeExpIndex = 0;
 
-  function renderExperiencePreview() {
+  function scrollExperienceTabIntoView(tabEl) {
+    if (!experienceList || !tabEl) return;
+    const listRect = experienceList.getBoundingClientRect();
+    const tabRect = tabEl.getBoundingClientRect();
+    const delta = tabRect.left - listRect.left - (listRect.width - tabRect.width) / 2;
+    experienceList.scrollBy({ left: delta, behavior: 'smooth' });
+  }
+
+  function renderExperiencePreview(shouldScrollTab = false) {
     const exp = filteredExperiences[activeExpIndex];
     if (!exp || !experiencePreview) return;
-
-    const customPhoto = safeStorageGet(`${STORAGE_EXP_PREFIX}${exp.id}`);
-    const displayImage = customPhoto || exp.image;
 
     const tagsMarkup = exp.highlights
       .map((tag) => `<li class="skill-pill">${tag}</li>`)
@@ -669,21 +604,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     experiencePreview.innerHTML = `
       <div class="exp-preview-media">
-        <img src="${displayImage}" alt="Dokumentasi ${exp.role} - ${exp.organization}" />
-        ${
-          customPhoto
-            ? '<button type="button" class="photo-reset-btn" id="exp-photo-reset" aria-label="Kembalikan gambar bawaan">Reset</button>'
-            : ''
-        }
-        <label class="photo-upload-pill" title="Upload foto atau sertifikat dari perangkat Anda">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="17 8 12 3 7 8"></polyline>
-            <line x1="12" y1="3" x2="12" y2="15"></line>
-          </svg>
-          <span>Upload Foto</span>
-          <input type="file" id="exp-photo-input" accept="image/*" hidden />
-        </label>
+        <img src="${exp.image}" alt="Dokumentasi ${exp.role} - ${exp.organization}" />
       </div>
       <div class="exp-preview-body">
         <div class="exp-preview-meta">
@@ -703,43 +624,19 @@ document.addEventListener('DOMContentLoaded', () => {
     void experiencePreview.offsetWidth;
     experiencePreview.style.animation = '';
 
-    // Listener Upload Foto Kegiatan
-    const expPhotoInput = document.getElementById('exp-photo-input');
-    if (expPhotoInput) {
-      expPhotoInput.addEventListener('change', async (event) => {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-        try {
-          const dataUrl = await compressImageFile(file, 1100, 0.84);
-          safeStorageSet(`${STORAGE_EXP_PREFIX}${exp.id}`, dataUrl);
-          renderExperiencePreview();
-        } catch (err) {
-          console.error(err);
-        }
-      });
-    }
-
-    // Listener Reset Foto Kegiatan
-    const expPhotoReset = document.getElementById('exp-photo-reset');
-    if (expPhotoReset) {
-      expPhotoReset.addEventListener('click', () => {
-        safeStorageRemove(`${STORAGE_EXP_PREFIX}${exp.id}`);
-        renderExperiencePreview();
-      });
-    }
-
     const items = experienceList.querySelectorAll('.exp-item');
     items.forEach((btn, idx) => {
       const isCurrent = idx === activeExpIndex;
       btn.classList.toggle('is-active', isCurrent);
       btn.setAttribute('aria-selected', String(isCurrent));
-      if (isCurrent) {
-        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      if (isCurrent && shouldScrollTab) {
+        // Hanya geser secara horizontal di dalam bar tab (tidak menggeser scroll halaman)
+        scrollExperienceTabIntoView(btn);
       }
     });
   }
 
-  function renderExperiences(category = 'Semua') {
+  function renderExperiences(category = 'Semua', shouldScrollTab = false) {
     if (!experienceList || !experiencePreview) return;
 
     filteredExperiences =
@@ -773,13 +670,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       btn.addEventListener('click', () => {
         activeExpIndex = idx;
-        renderExperiencePreview();
+        renderExperiencePreview(true);
       });
 
       experienceList.appendChild(btn);
     });
 
-    renderExperiencePreview();
+    renderExperiencePreview(shouldScrollTab);
   }
 
   if (expPrevBtn) {
@@ -787,7 +684,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const total = filteredExperiences.length;
       if (total <= 1) return;
       activeExpIndex = (activeExpIndex - 1 + total) % total;
-      renderExperiencePreview();
+      renderExperiencePreview(true);
     });
   }
 
@@ -796,7 +693,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const total = filteredExperiences.length;
       if (total <= 1) return;
       activeExpIndex = (activeExpIndex + 1) % total;
-      renderExperiencePreview();
+      renderExperiencePreview(true);
     });
   }
 
@@ -812,46 +709,26 @@ document.addEventListener('DOMContentLoaded', () => {
         button.setAttribute('aria-pressed', String(isCurrent));
       });
 
-      renderExperiences(activeExpCategory);
+      renderExperiences(activeExpCategory, true);
     });
   });
 
-  renderExperiences('Semua');
+  renderExperiences('Semua', false);
 
   /* ==========================================================================
-   * 3D. GALERI KUMPULAN FOTO KEPANITIAAN & LIGHTBOX POP-UP
+   * 3C. GALERI KUMPULAN FOTO KEPANITIAAN & LIGHTBOX POP-UP (READ-ONLY PUBLIK)
    * ========================================================================== */
-  const STORAGE_GALLERY_KEY = 'salsabilla_custom_committee_gallery';
-  let customGalleryPhotos = [];
   let lightboxIndex = 0;
 
-  try {
-    const raw = safeStorageGet(STORAGE_GALLERY_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) customGalleryPhotos = parsed;
-    }
-  } catch {
-    customGalleryPhotos = [];
-  }
-
-  function getAllGalleryPhotos() {
-    return [
-      ...committeeGallery.map((item) => ({ ...item, isCustom: false })),
-      ...customGalleryPhotos.map((item, idx) => ({ ...item, isCustom: true, customIdx: idx })),
-    ];
-  }
-
   function updateLightboxSlide(index) {
-    const allPhotos = getAllGalleryPhotos();
-    if (!allPhotos.length) return;
-    lightboxIndex = (index + allPhotos.length) % allPhotos.length;
-    const item = allPhotos[lightboxIndex];
+    if (!committeeGallery.length) return;
+    lightboxIndex = (index + committeeGallery.length) % committeeGallery.length;
+    const item = committeeGallery[lightboxIndex];
 
     lightboxImg.src = item.src;
     lightboxImg.alt = item.title;
     lightboxCaption.textContent = item.year ? `${item.title} (${item.year})` : item.title;
-    lightboxCounter.textContent = `${lightboxIndex + 1} / ${allPhotos.length}`;
+    lightboxCounter.textContent = `${lightboxIndex + 1} / ${committeeGallery.length}`;
   }
 
   function openLightbox(index) {
@@ -876,10 +753,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderCommitteeGallery() {
     if (!docGalleryGrid) return;
-    const allPhotos = getAllGalleryPhotos();
     docGalleryGrid.innerHTML = '';
 
-    allPhotos.forEach((photo, idx) => {
+    committeeGallery.forEach((photo, idx) => {
       const card = document.createElement('div');
       card.className = 'doc-photo-card';
       card.tabIndex = 0;
@@ -892,18 +768,9 @@ document.addEventListener('DOMContentLoaded', () => {
           <span>${photo.title}</span>
           ${photo.year ? `<span class="doc-photo-year">${photo.year}</span>` : ''}
         </div>
-        ${
-          photo.isCustom
-            ? '<button type="button" class="doc-photo-remove" aria-label="Hapus foto tambahan">&times;</button>'
-            : ''
-        }
       `;
 
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('.doc-photo-remove')) return;
-        openLightbox(idx);
-      });
-
+      card.addEventListener('click', () => openLightbox(idx));
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -911,40 +778,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      if (photo.isCustom) {
-        const removeBtn = card.querySelector('.doc-photo-remove');
-        removeBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          customGalleryPhotos.splice(photo.customIdx, 1);
-          safeStorageSet(STORAGE_GALLERY_KEY, JSON.stringify(customGalleryPhotos));
-          renderCommitteeGallery();
-        });
-      }
-
       docGalleryGrid.appendChild(card);
-    });
-  }
-
-  if (docGalleryInput) {
-    docGalleryInput.addEventListener('change', async (event) => {
-      const files = Array.from(event.target.files || []);
-      if (!files.length) return;
-      for (const file of files) {
-        try {
-          const dataUrl = await compressImageFile(file, 1100, 0.82);
-          const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
-          customGalleryPhotos.push({
-            src: dataUrl,
-            title: cleanName || 'Dokumentasi Kegiatan',
-            year: '2026',
-          });
-        } catch (err) {
-          console.error(err);
-        }
-      }
-      safeStorageSet(STORAGE_GALLERY_KEY, JSON.stringify(customGalleryPhotos));
-      renderCommitteeGallery();
-      docGalleryInput.value = '';
     });
   }
 
@@ -1142,8 +976,28 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-   * 6. STICKY HEADER STYLE & ACTIVE LINK SCROLLSPY
+   * 6. SMOOTH ANCHOR SCROLL (TANPA HASH), STICKY HEADER & ACTIVE LINK SCROLLSPY
    * ========================================================================== */
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (event) => {
+      const targetId = anchor.getAttribute('href').slice(1);
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+
+      event.preventDefault();
+      if (targetId === 'beranda') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    });
+  });
+
   function updateActiveNav() {
     const scrollY = window.scrollY;
     siteHeader.classList.toggle('is-scrolled', scrollY > 24);

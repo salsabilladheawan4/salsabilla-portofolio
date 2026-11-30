@@ -547,55 +547,6 @@ button {
   object-fit: cover;
 }
 
-/* Tombol Upload Foto (Profil & Pengalaman) */
-.photo-upload-pill {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.42rem 0.85rem;
-  border-radius: var(--radius-pill);
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--border-soft);
-  color: var(--rose-dark);
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(47, 38, 40, 0.12);
-  transition: background-color var(--transition), color var(--transition), transform var(--transition);
-}
-
-.photo-upload-pill:hover {
-  background-color: var(--rose-primary);
-  border-color: var(--rose-primary);
-  color: #FFFFFF;
-  transform: translateY(-1px);
-}
-
-.photo-reset-btn {
-  position: absolute;
-  left: 0.75rem;
-  bottom: 0.75rem;
-  z-index: 3;
-  padding: 0.4rem 0.75rem;
-  border-radius: var(--radius-pill);
-  background-color: rgba(47, 38, 40, 0.72);
-  backdrop-filter: blur(6px);
-  color: #FFFFFF;
-  font-size: 0.72rem;
-  font-weight: 600;
-  transition: background-color var(--transition);
-}
-
-.photo-reset-btn:hover {
-  background-color: var(--rose-dark);
-}
-
 .scroll-cue {
   position: absolute;
   right: max(1.5rem, calc((100vw - var(--container-max)) / 2));
@@ -1292,25 +1243,6 @@ button {
   color: var(--text-secondary);
 }
 
-.doc-add-btn {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background-color: var(--rose-soft);
-  color: var(--rose-dark);
-  border: 1px solid rgba(201, 138, 146, 0.35);
-  cursor: pointer;
-  transition: background-color var(--transition), color var(--transition), transform var(--transition);
-}
-
-.doc-add-btn:hover {
-  background-color: var(--rose-primary);
-  color: #FFFFFF;
-  transform: translateY(-1px);
-}
-
 /* Grid 3 Kolom (3 Foto Atas, 3 Foto Bawah) */
 .doc-gallery-grid {
   display: grid;
@@ -1366,27 +1298,6 @@ button {
   font-size: 0.68rem;
   opacity: 0.85;
   flex-shrink: 0;
-}
-
-.doc-photo-remove {
-  position: absolute;
-  top: 0.45rem;
-  right: 0.45rem;
-  z-index: 4;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background-color: rgba(47, 38, 40, 0.72);
-  color: #FFFFFF;
-  display: grid;
-  place-items: center;
-  font-size: 0.85rem;
-  line-height: 1;
-  transition: background-color var(--transition);
-}
-
-.doc-photo-remove:hover {
-  background-color: var(--rose-dark);
 }
 
 /* Lightbox Pop-up Foto Kepanitiaan */
