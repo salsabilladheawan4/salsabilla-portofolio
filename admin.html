@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Panel — Portofolio Salsabilla Dheawan Shenza</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- =========================================================
+       HALAMAN LOGIN ADMIN
+       ========================================================= -->
+  <main class="auth-shell" id="auth-view">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-monogram" aria-hidden="true">SD</span>
+        <div>
+          <p class="auth-eyebrow">ADMIN STUDIO</p>
+          <h1 class="auth-title">Kelola Portofolio</h1>
+        </div>
+      </div>
+
+      <p class="auth-subtitle">
+        Masuk dengan akun admin Supabase Anda untuk mengelola proyek, galeri gambar, pengalaman kepanitiaan, dan profil.
+      </p>
+
+      <!-- Banner Panduan Jika Supabase Belum Dikonfigurasi -->
+      <div class="setup-alert" id="setup-alert" hidden>
+        <p class="setup-alert-title">Supabase Belum Dihubungkan</p>
+        <p class="setup-alert-desc">
+          Jalankan script <code>supabase/schema.sql</code> di Supabase SQL Editor, lalu isi
+          <code>url</code> dan <code>anonKey</code> di file <code>js/supabase-config.js</code>.
+          Panduan lengkap ada di <code>SUPABASE_SETUP.md</code>.
+        </p>
+        <button type="button" class="btn btn-secondary btn-sm" id="enter-demo-btn">
+          Lihat Preview Dashboard (Demo)
+        </button>
+      </div>
+
+      <form class="auth-form" id="login-form">
+        <div class="form-group">
+          <label for="login-email">Email Admin</label>
+          <input
+            type="email"
+            id="login-email"
+            placeholder="salsabilladheawanshenz@gmail.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="login-password"
+              placeholder="Masukkan password akun Supabase"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-pw-btn" id="toggle-pw-btn" aria-label="Tampilkan password">
+              Lihat
+            </button>
+          </div>
+        </div>
+
+        <p class="auth-error" id="login-error" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">
+          Masuk ke Dashboard
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <a href="index.html" class="back-public-link">&larr; Kembali ke Website Publik</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       DASHBOARD ADMIN CMS
+       ========================================================= -->
+  <div class="admin-shell" id="dashboard-view" hidden>
+    <!-- Top Header -->
+    <header class="admin-header">
+      <div class="admin-container admin-header-inner">
+        <div class="admin-brand">
+          <span class="brand-monogram" aria-hidden="true">SD</span>
+          <div>
+            <span class="admin-brand-title">Portfolio CMS</span>
+            <span class="admin-status-badge" id="connection-badge">Terhubung</span>
+          </div>
+        </div>
+
+        <div class="admin-header-actions">
+          <span class="admin-user-pill" id="admin-user-email">Admin</span>
+          <button type="button" class="btn btn-soft btn-sm" id="seed-data-btn" title="Salin data awal dari website ke database Supabase">
+            Sinkron Data Awal
+          </button>
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            Lihat Web Publik &nearr;
+          </a>
+          <button type="button" class="btn btn-outline-danger btn-sm" id="logout-btn">
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-container admin-main">
+      <!-- Banner Mode Demo (jika Supabase belum dikonfigurasi) -->
+      <div class="demo-banner" id="demo-banner" hidden>
+        <div>
+          <strong>Mode Preview (Demo):</strong> Perubahan di mode ini tidak tersimpan ke server karena
+          <code>js/supabase-config.js</code> belum diisi kredensial Supabase.
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="exit-demo-btn">
+          Kembali ke Login
+        </button>
+      </div>
+
+      <!-- Ringkasan Statistik -->
+      <section class="stats-grid" aria-label="Ringkasan konten portofolio">
+        <div class="stat-card">
+          <span class="stat-label">TOTAL PROYEK</span>
+          <strong class="stat-value" id="stat-projects">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">PENGALAMAN &amp; KEPANITIAAN</span>
+          <strong class="stat-value" id="stat-experiences">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">GALERI DOKUMENTASI</span>
+          <strong class="stat-value" id="stat-gallery">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">MEDIA STORAGE</span>
+          <strong class="stat-value stat-value-sm" id="stat-storage">portfolio-media</strong>
+        </div>
+      </section>
+
+      <!-- Navigasi Tab Manajemen -->
+      <nav class="admin-tabs" role="tablist" aria-label="Menu pengelolaan konten">
+        <button type="button" class="admin-tab is-active" data-tab="projects" role="tab" aria-selected="true">
+          Proyek
+        </button>
+        <button type="button" class="admin-tab" data-tab="experiences" role="tab" aria-selected="false">
+          Pengalaman &amp; Kepanitiaan
+        </button>
+        <button type="button" class="admin-tab" data-tab="gallery" role="tab" aria-selected="false">
+          Galeri Foto
+        </button>
+        <button type="button" class="admin-tab" data-tab="profile" role="tab" aria-selected="false">
+          Profil &amp; Kontak
+        </button>
+      </nav>
+
+      <!-- =====================================================
+           TAB 1: MANAJEMEN PROYEK
+           ===================================================== -->
+      <section class="tab-panel is-active" id="tab-projects" role="tabpanel">
+        <div class="panel-toolbar">
+          <div class="toolbar-filters">
+            <input
+              type="search"
+              id="project-search"
+              class="search-input"
+              placeholder="Cari judul atau teknologi proyek..."
+              aria-label="Cari proyek"
+            />
+            <select id="project-cat-filter" class="select-input" aria-label="Filter kategori proyek">
+              <option value="Semua">Semua Kategori</option>
+              <option value="Web Dev">Web Dev</option>
+              <option value="Data">Data</option>
+              <option value="UI/UX">UI/UX</option>
+              <option value="Game & Animasi">Game &amp; Animasi</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" id="add-project-btn">
+            + Tambah Proyek
+          </button>
+        </div>
+
+        <div class="admin-list" id="admin-projects-list"></div>
+      </section>
+
+      <!-- =====================================================
+           TAB 2: MANAJEMEN PENGALAMAN & KEPANITIAAN
+           ===================================================== -->
+      <section class="tab-panel" id="tab-experiences" role="tabpanel" hidden>
+        <div class="panel-toolbar">
+          <p class="panel-hint">Kelola daftar kepanitiaan, konferensi, atau organisasi yang tampil di website.</p>
+          <button type="button" class="btn btn-primary" id="add-exp-btn">
+            + Tambah Pengalaman
+          </button>
+        </div>
+
+        <div class="admin-list" id="admin-experiences-list"></div>
+      </section>
+
+      <!-- =====================================================
+           TAB 3: MANAJEMEN GALERI FOTO KEPANITIAAN
+           ===================================================== -->
+      <section class="tab-panel" id="tab-gallery" role="tabpanel" hidden>
+        <div class="panel-toolbar">
+          <p class="panel-hint">Atur foto-foto dokumentasi yang tampil di grid Galeri Dokumentasi Kepanitiaan.</p>
+          <button type="button" class="btn btn-primary" id="add-gallery-btn">
+            + Tambah Foto Galeri
+          </button>
+        </div>
+
+        <div class="admin-gallery-grid" id="admin-gallery-list"></div>
+      </section>
+
+      <!-- =====================================================
+           TAB 4: PROFIL & KONTAK
+           ===================================================== -->
+      <section class="tab-panel" id="tab-profile" role="tabpanel" hidden>
+        <form class="profile-form-card" id="profile-form">
+          <div class="profile-photo-editor">
+            <img
+              src="assets/images/profile-placeholder.svg"
+              alt="Preview Foto Profil"
+              id="admin-profile-preview"
+              class="profile-preview-img"
+            />
+            <div class="profile-photo-controls">
+              <h3>Foto Profil</h3>
+              <p>Digunakan pada Hero Section dan bagian Tentang Saya.</p>
+              <div class="upload-inline-row">
+                <label class="btn btn-soft btn-sm">
+                  Upload Foto Baru
+                  <input type="file" id="admin-profile-file" accept="image/*" hidden />
+                </label>
+                <input
+                  type="text"
+                  id="prof-image"
+                  class="text-input"
+                  placeholder="URL atau path gambar"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="prof-eyebrow">Label Atas Hero (Eyebrow)</label>
+              <input type="text" id="prof-eyebrow" required />
+            </div>
+            <div class="form-group">
+              <label for="prof-campus">Kampus / Institusi</label>
+              <input type="text" id="prof-campus" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="prof-semester">Semester Saat Ini</label>
+              <input type="text" id="prof-semester" required />
+            </div>
+            <div class="form-group">
+              <label for="prof-projects">Label Jumlah Proyek</label>
+              <input type="text" id="prof-projects" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prof-hero-sub">Ringkasan Hero</label>
+            <textarea id="prof-hero-sub" rows="3" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="prof-about-bio">Bio Tentang Saya</label>
+            <textarea id="prof-about-bio" rows="3" required></textarea>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="prof-email">Email</label>
+              <input type="email" id="prof-email" required />
+            </div>
+            <div class="form-group">
+              <label for="prof-github">URL GitHub</label>
+              <input type="url" id="prof-github" required />
+            </div>
+            <div class="form-group">
+              <label for="prof-linkedin">URL LinkedIn</label>
+              <input type="url" id="prof-linkedin" required />
+            </div>
+          </div>
+
+          <div class="form-actions-end">
+            <button type="submit" class="btn btn-primary" id="save-profile-btn">
+              Simpan Profil &amp; Kontak
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODAL EDITOR PROYEK (DENGAN MULTI-SLIDE GALLERY & PDF)
+       ========================================================= -->
+  <div class="admin-modal-overlay" id="project-editor-modal" aria-hidden="true">
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="project-modal-heading">
+      <div class="admin-modal-head">
+        <h2 id="project-modal-heading">Tambah Proyek</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="project-editor-modal" aria-label="Tutup">&times;</button>
+      </div>
+
+      <form class="admin-modal-form" id="project-form">
+        <input type="hidden" id="proj-id" />
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="proj-title">Judul Proyek</label>
+            <input type="text" id="proj-title" required />
+          </div>
+          <div class="form-group">
+            <label for="proj-category">Kategori</label>
+            <select id="proj-category" required>
+              <option value="Web Dev">Web Dev</option>
+              <option value="Data">Data</option>
+              <option value="UI/UX">UI/UX</option>
+              <option value="Game & Animasi">Game &amp; Animasi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="proj-course">Mata Kuliah / Keterangan</label>
+            <input type="text" id="proj-course" placeholder="Contoh: Mata Kuliah · Web Architecture" />
+          </div>
+          <div class="form-group">
+            <label for="proj-year">Tahun</label>
+            <input type="text" id="proj-year" placeholder="2026" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="proj-short-desc">Deskripsi Singkat (tampil di carousel)</label>
+          <textarea id="proj-short-desc" rows="2" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="proj-full-desc">Deskripsi Lengkap (tampil di modal detail)</label>
+          <textarea id="proj-full-desc" rows="4" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="proj-role">Peran &amp; Kontribusi</label>
+          <textarea id="proj-role" rows="2"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="proj-tech">Tag Teknologi (pisahkan dengan koma)</label>
+          <input type="text" id="proj-tech" placeholder="Laravel, Tailwind CSS, MySQL" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="proj-github">Link GitHub</label>
+            <input type="url" id="proj-github" placeholder="https://github.com/..." />
+          </div>
+          <div class="form-group">
+            <label for="proj-demo">Link Live Demo</label>
+            <input type="url" id="proj-demo" placeholder="https://..." />
+          </div>
+        </div>
+
+        <!-- Cover Image -->
+        <div class="editor-box">
+          <div class="editor-box-head">
+            <span class="editor-box-title">Gambar Cover Utama (Thumbnail 16:9)</span>
+            <label class="btn btn-soft btn-sm">
+              Upload Cover
+              <input type="file" id="proj-cover-file" accept="image/*" hidden />
+            </label>
+          </div>
+          <div class="cover-preview-row">
+            <img src="" alt="Preview cover" id="proj-cover-preview" class="cover-preview-img" />
+            <input type="text" id="proj-image" placeholder="URL atau path gambar cover" required />
+          </div>
+        </div>
+
+        <!-- Proposal PDF (Opsional) -->
+        <div class="editor-box">
+          <div class="editor-box-head">
+            <span class="editor-box-title">Dokumen Proposal PDF (Opsional)</span>
+            <label class="btn btn-soft btn-sm">
+              Upload PDF
+              <input type="file" id="proj-pdf-file" accept="application/pdf" hidden />
+            </label>
+          </div>
+          <div class="form-grid-2">
+            <input type="text" id="proj-doc-url" placeholder="URL/path file PDF (kosongkan jika tidak ada)" />
+            <input type="text" id="proj-doc-name" placeholder="Nama file saat diunduh (contoh: Proposal.pdf)" />
+          </div>
+        </div>
+
+        <!-- Multi-Slide Gallery Builder -->
+        <div class="editor-box">
+          <div class="editor-box-head">
+            <div>
+              <span class="editor-box-title">Galeri Screenshot Tambahan (Carousel di Modal)</span>
+              <p class="editor-box-sub">Upload beberapa screenshot agar pengunjung dapat menggesernya di modal detail.</p>
+            </div>
+            <label class="btn btn-soft btn-sm">
+              + Upload Slide
+              <input type="file" id="proj-gallery-files" accept="image/*" multiple hidden />
+            </label>
+          </div>
+          <div class="slides-builder-list" id="proj-slides-list"></div>
+        </div>
+
+        <div class="form-actions-end">
+          <button type="button" class="btn btn-secondary" data-close-modal="project-editor-modal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="save-project-btn">Simpan Proyek</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL EDITOR PENGALAMAN & KEPANITIAAN
+       ========================================================= -->
+  <div class="admin-modal-overlay" id="exp-editor-modal" aria-hidden="true">
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="exp-modal-heading">
+      <div class="admin-modal-head">
+        <h2 id="exp-modal-heading">Tambah Pengalaman</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="exp-editor-modal" aria-label="Tutup">&times;</button>
+      </div>
+
+      <form class="admin-modal-form" id="exp-form">
+        <input type="hidden" id="exp-id" />
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="exp-short-label">Label Tab Singkat</label>
+            <input type="text" id="exp-short-label" placeholder="Contoh: ISO PCR" required />
+          </div>
+          <div class="form-group">
+            <label for="exp-type">Kategori</label>
+            <select id="exp-type" required>
+              <option value="Kepanitiaan">Kepanitiaan</option>
+              <option value="Konferensi">Konferensi</option>
+              <option value="Organisasi">Organisasi</option>
+              <option value="Pelatihan">Pelatihan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="exp-role">Jabatan / Divisi</label>
+            <input type="text" id="exp-role" placeholder="Contoh: Divisi Tugas" required />
+          </div>
+          <div class="form-group">
+            <label for="exp-period">Tahun / Periode</label>
+            <input type="text" id="exp-period" placeholder="2026" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="exp-org">Nama Acara / Organisasi</label>
+          <input type="text" id="exp-org" required />
+        </div>
+
+        <div class="form-group">
+          <label for="exp-desc">Deskripsi</label>
+          <textarea id="exp-desc" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="exp-highlights">Highlights / Tag (pisahkan dengan koma)</label>
+          <input type="text" id="exp-highlights" placeholder="Divisi Tugas, Orientasi Mahasiswa" />
+        </div>
+
+        <div class="editor-box">
+          <div class="editor-box-head">
+            <span class="editor-box-title">Foto Dokumentasi Kegiatan</span>
+            <label class="btn btn-soft btn-sm">
+              Upload Foto
+              <input type="file" id="exp-image-file" accept="image/*" hidden />
+            </label>
+          </div>
+          <div class="cover-preview-row">
+            <img src="" alt="Preview foto kegiatan" id="exp-image-preview" class="cover-preview-img" />
+            <input type="text" id="exp-image" required />
+          </div>
+        </div>
+
+        <div class="form-actions-end">
+          <button type="button" class="btn btn-secondary" data-close-modal="exp-editor-modal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="save-exp-btn">Simpan Pengalaman</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL EDITOR GALERI FOTO KEPANITIAAN
+       ========================================================= -->
+  <div class="admin-modal-overlay" id="gallery-editor-modal" aria-hidden="true">
+    <div class="admin-modal-dialog admin-modal-sm" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-heading">
+      <div class="admin-modal-head">
+        <h2 id="gallery-modal-heading">Tambah Foto Galeri</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="gallery-editor-modal" aria-label="Tutup">&times;</button>
+      </div>
+
+      <form class="admin-modal-form" id="gallery-form">
+        <input type="hidden" id="gal-id" />
+
+        <div class="editor-box">
+          <div class="editor-box-head">
+            <span class="editor-box-title">Foto Dokumentasi</span>
+            <label class="btn btn-soft btn-sm">
+              Upload Foto
+              <input type="file" id="gal-image-file" accept="image/*" hidden />
+            </label>
+          </div>
+          <div class="cover-preview-row">
+            <img src="" alt="Preview galeri" id="gal-image-preview" class="cover-preview-img" />
+            <input type="text" id="gal-src" placeholder="URL atau path gambar" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="gal-title">Judul / Caption Foto</label>
+          <input type="text" id="gal-title" placeholder="Contoh: ISO PCR 2026 — Divisi Tugas" required />
+        </div>
+
+        <div class="form-group">
+          <label for="gal-year">Tahun</label>
+          <input type="text" id="gal-year" placeholder="2026" required />
+        </div>
+
+        <div class="form-actions-end">
+          <button type="button" class="btn btn-secondary" data-close-modal="gallery-editor-modal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="save-gallery-btn">Simpan Foto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/default-data.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

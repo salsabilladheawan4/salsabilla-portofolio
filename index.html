@@ -99,13 +99,13 @@
       <div class="container hero-grid">
         <!-- Kolom Kiri: Teks Ringkas & Jelas -->
         <div class="hero-content reveal">
-          <p class="eyebrow-text">TEKNIK INFORMATIKA &middot; POLITEKNIK CALTEX RIAU</p>
+          <p class="eyebrow-text" id="hero-eyebrow">TEKNIK INFORMATIKA &middot; POLITEKNIK CALTEX RIAU</p>
 
           <h1 class="hero-title">
             Halo, saya <span class="text-accent">Salsabilla Dheawan Shenza</span>
           </h1>
 
-          <p class="hero-subtitle">
+          <p class="hero-subtitle" id="hero-subtitle">
             Mahasiswa Semester 5, Program Studi Sarjana Terapan Teknik Informatika.
             Saya merancang solusi digital yang terstruktur, ramah pengguna, dan estetik — mulai dari
             pengembangan web, pengelolaan data, UI/UX, hingga media interaktif.
@@ -133,6 +133,7 @@
                 src="assets/images/profile-placeholder.svg"
                 alt="Foto profil Salsabilla Dheawan Shenza"
                 class="profile-image"
+                id="hero-profile-img"
                 width="600"
                 height="720"
               />
@@ -403,6 +404,7 @@
             <img
               src="assets/images/profile-placeholder.svg"
               alt="Potret Salsabilla Dheawan Shenza"
+              id="about-profile-img"
               width="140"
               height="140"
             />
@@ -417,19 +419,19 @@
             <div class="about-metrics">
               <div class="metric">
                 <span class="metric-label">SEMESTER</span>
-                <span class="metric-value">5</span>
+                <span class="metric-value" id="metric-semester">5</span>
               </div>
               <div class="metric">
                 <span class="metric-label">PROYEK</span>
-                <span class="metric-value">6+</span>
+                <span class="metric-value" id="metric-projects">6+</span>
               </div>
               <div class="metric">
                 <span class="metric-label">KAMPUS</span>
-                <span class="metric-value">Politeknik Caltex Riau</span>
+                <span class="metric-value" id="metric-campus">Politeknik Caltex Riau</span>
               </div>
             </div>
 
-            <p class="about-bio-text">
+            <p class="about-bio-text" id="about-bio-text">
               Saya adalah mahasiswa Semester 5 Program Studi Sarjana Terapan Teknik Informatika di
               Politeknik Caltex Riau, Pekanbaru. Terbiasa belajar melalui proyek bengkel berbasis studi
               kasus nyata, saya memadukan ketelitian struktur kode dengan tampilan antarmuka yang bersih,
@@ -513,7 +515,7 @@
               pengolahan data, maupun perancangan UI/UX.
             </p>
             <!-- GANTI ALAMAT EMAIL ANDA DI SINI -->
-            <a href="mailto:salsabilladheawanshenz@gmail.com" class="btn btn-primary">
+            <a href="mailto:salsabilladheawanshenz@gmail.com" id="hero-email-btn" class="btn btn-primary">
               <span>Kirim Email</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -528,7 +530,7 @@
                ===================================================== -->
           <div class="contact-cards reveal reveal-delay-1">
             <!-- 01 EMAIL -->
-            <a href="mailto:salsabilladheawanshenz@gmail.com" class="contact-row-card">
+            <a href="mailto:salsabilladheawanshenz@gmail.com" id="contact-email-link" class="contact-row-card">
               <span class="contact-icon-tile" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
@@ -537,7 +539,7 @@
               </span>
               <span class="contact-row-info">
                 <span class="contact-row-label">EMAIL</span>
-                <span class="contact-row-value">salsabilladheawanshenz@gmail.com</span>
+                <span class="contact-row-value" id="contact-email-text">salsabilladheawanshenz@gmail.com</span>
               </span>
               <span class="contact-row-meta">
                 <span class="contact-row-num">01</span>
@@ -548,6 +550,7 @@
             <!-- 02 GITHUB -->
             <a
               href="https://github.com/salsabilladheawan4"
+              id="contact-github-link"
               target="_blank"
               rel="noopener noreferrer"
               class="contact-row-card"
@@ -559,7 +562,7 @@
               </span>
               <span class="contact-row-info">
                 <span class="contact-row-label">GITHUB</span>
-                <span class="contact-row-value">github.com/salsabilladheawan4</span>
+                <span class="contact-row-value" id="contact-github-text">github.com/salsabilladheawan4</span>
               </span>
               <span class="contact-row-meta">
                 <span class="contact-row-num">02</span>
@@ -570,6 +573,7 @@
             <!-- 03 LINKEDIN -->
             <a
               href="https://www.linkedin.com/in/salsabilla-dheawan/"
+              id="contact-linkedin-link"
               target="_blank"
               rel="noopener noreferrer"
               class="contact-row-card"
@@ -583,7 +587,7 @@
               </span>
               <span class="contact-row-info">
                 <span class="contact-row-label">LINKEDIN</span>
-                <span class="contact-row-value">linkedin.com/in/salsabilla-dheawan</span>
+                <span class="contact-row-value" id="contact-linkedin-text">linkedin.com/in/salsabilla-dheawan</span>
               </span>
               <span class="contact-row-meta">
                 <span class="contact-row-num">03</span>
@@ -788,7 +792,10 @@
     </button>
   </div>
 
-  <!-- Script Interaktif -->
+  <!-- Data Bawaan, Supabase Client & Script Interaktif -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/default-data.js"></script>
+  <script src="js/supabase-config.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

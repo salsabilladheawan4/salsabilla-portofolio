@@ -3,285 +3,108 @@
  * PORTOFOLIO SALSABILLA DHEAWAN SHENZA — SCRIPT INTERAKTIF (Vanilla ES6+)
  * ============================================================================
  * Fitur:
- * 1. Data 6 proyek tersimpan rapi di array `projects` (mudah diedit/diperbarui)
- * 2. Render kartu proyek dinamis ke DOM
- * 3. Filter kategori proyek real-time dengan transisi halus
- * 4. Modal detail proyek (tutup via tombol X, backdrop, dan tombol Escape)
- * 5. Scroll reveal animation menggunakan IntersectionObserver
- * 6. Active link highlight pada navbar sesuai posisi scroll
- * 7. Mobile navigation drawer toggle
+ * 1. Membaca data awal dari DEFAULT_PORTFOLIO_DATA lalu sinkron live dari
+ *    Supabase (jika sudah dikonfigurasi di js/supabase-config.js)
+ * 2. Carousel proyek horizontal + filter kategori real-time
+ * 3. Modal detail proyek dengan multi-slide gallery & tombol Proposal PDF
+ * 4. Pengalaman & Kepanitiaan (tab horizontal) + Galeri Dokumentasi & Lightbox
+ * 5. Scroll reveal, smooth anchor scroll (tanpa hash), & scrollspy navbar
  */
 
 /* ============================================================================
- * 1. DATA PROYEK (EDIT DESKRIPSI, FOTO, DAN LINK GITHUB/DEMO DI SINI)
- * ============================================================================
- * Kategori valid untuk filter:
- * - "Web Dev"
- * - "Data"
- * - "UI/UX"
- * - "Game & Animasi"
- */
-const projects = [
-  {
-    id: 1,
-    title: 'Bengkel Pemrograman Framework 1',
-    category: 'Web Dev',
-    course: 'Mata Kuliah Inti · Web Architecture',
-    year: '2025',
-    image: 'assets/images/project-framework-1.svg', // Ganti dengan screenshot proyek Anda di assets/images/
-    shortDesc:
-      'Aplikasi web manajemen layanan dan data operasional berbasis arsitektur MVC dengan autentikasi multi-peran yang rapi.',
-    fullDesc:
-      'Pengembangan aplikasi web terstruktur menggunakan arsitektur Model-View-Controller (MVC) untuk mengelola data pengguna, transaksi, dan pelaporan operasional secara terpusat. Dilengkapi validasi formulir server-side, autentikasi berbasis peran (Admin & Pengguna), serta antarmuka yang bersih dan responsif.',
-    role:
-      'Fullstack Developer — merancang skema basis data relasional, mengimplementasikan modul CRUD, autentikasi pengguna, serta menyusun tampilan Blade/template responsif.',
-    tech: ['Laravel', 'PHP', 'MySQL', 'HTML5 & CSS3', 'MVC Pattern'],
-    githubUrl: 'https://github.com/salsabilladheawan4/bengkel-framework-1', // Ganti link repo GitHub
-    demoUrl: 'https://demo.example.com/bengkel-framework-1', // Ganti link Live Demo
-  },
-  {
-    id: 2,
-    title: 'Bengkel Pemrograman Framework 2 — Jambang Space',
-    category: 'Web Dev',
-    course: 'Mata Kuliah Lanjutan · Web Operasional Kafe',
-    year: '2026',
-    image: 'assets/images/jambang-space/jambang-hero.jpg',
-    // Galeri multi-screenshot (tampil otomatis sebagai carousel di dalam modal detail)
-    gallery: [
-      {
-        src: 'assets/images/jambang-space/jambang-hero.jpg',
-        caption: 'Landing Page — Jambang Space Pekanbaru',
-      },
-      {
-        src: 'assets/images/jambang-space/jambang-login.jpg',
-        caption: 'Halaman Login — Mulai Shift Kerja',
-      },
-      {
-        src: 'assets/images/jambang-space/jambang-dashboard.png',
-        caption: 'Dashboard Admin — Statistik Penjualan & Skor Layanan',
-      },
-      {
-        src: 'assets/images/jambang-space/jambang-menu.png',
-        caption: 'Manajemen Daftar Menu (CRUD & Pencarian)',
-      },
-      {
-        src: 'assets/images/jambang-space/jambang-laporan.png',
-        caption: 'Laporan & Aktivitas — Penjualan & Belanja Staf',
-      },
-    ],
-    shortDesc:
-      'Aplikasi web manajemen operasional kafe berbasis RBAC yang mengotomatisasi POS kasir, stok bahan baku berbasis resep, serta laporan pendapatan & laba-rugi real-time.',
-    fullDesc:
-      'Aplikasi web manajemen operasional kafe berbasis Role-Based Access Control (RBAC) yang mengotomatisasi alur kasir (POS), penghitungan transaksi, pemotongan stok bahan baku berbasis resep, serta pemantauan laporan pendapatan dan laba-rugi secara real-time bagi Owner dan Staff. Dilengkapi halaman publik Jambang Space Pekanbaru, login shift kerja, dashboard analitik performa, manajemen daftar menu, serta pencatatan laporan penjualan masuk dan belanja staf keluar.',
-    role:
-      'Fullstack Web Developer — merancang dan membangun sistem operasional kafe berbasis RBAC untuk Owner & Staff, mencakup alur POS kasir, pemotongan stok berbasis resep, manajemen menu, dashboard analitik, dan laporan pendapatan/laba-rugi real-time.',
-    tech: ['RBAC', 'POS System', 'Inventory & Recipe', 'Dashboard Analytics', 'Vercel'],
-    githubUrl: 'https://github.com/salsabilladheawan4/jambang-space', // Ganti dengan link repo GitHub Anda jika berbeda
-    demoUrl: 'https://jambangspace.vercel.app/',
-  },
-  {
-    id: 3,
-    title: 'Data Warehouse',
-    category: 'Data',
-    course: 'Mata Kuliah · Data Engineering & BI',
-    year: '2025',
-    image: 'assets/images/project-data-warehouse.svg', // Ganti dengan screenshot proyek Anda di assets/images/
-    shortDesc:
-      'Perancangan arsitektur Star Schema, alur ETL otomatis, serta dashboard Business Intelligence untuk analisis tren historis.',
-    fullDesc:
-      'Membangun solusi Data Warehouse end-to-end mulai dari analisis kebutuhan bisnis, pemodelan dimensional (Fact & Dimension Tables dalam Star Schema), proses Extract-Transform-Load (ETL) untuk membersihkan data dari berbagai sumber OLTP, hingga penyajian dashboard analitik interaktif guna mendukung pengambilan keputusan strategis.',
-    role:
-      'Data Engineer & Analyst — merancang skema dimensional, membuat pipeline ETL terjadwal, melakukan validasi kualitas data, dan menyusun visualisasi KPI.',
-    tech: ['SQL', 'Star Schema', 'ETL Pipeline', 'Pentaho Data Integration', 'Power BI'],
-    githubUrl: 'https://github.com/salsabilladheawan4/data-warehouse-project', // Ganti link repo GitHub
-    demoUrl: 'https://demo.example.com/data-warehouse', // Ganti link Live Demo / Dashboard
-  },
-  {
-    id: 4,
-    title: 'Interaksi Manusia dan Komputer',
-    category: 'UI/UX',
-    course: 'Mata Kuliah · Human-Computer Interaction',
-    year: '2025',
-    image: 'assets/images/project-imk.svg', // Ganti dengan screenshot proyek Anda di assets/images/
-    shortDesc:
-      'Riset pengguna, perancangan design system, dan prototipe aplikasi mobile interaktif yang diuji melalui usability testing.',
-    fullDesc:
-      'Studi kasus perancangan ulang pengalaman pengguna (UX) dengan pendekatan Design Thinking. Proses dimulai dari wawancara pengguna, penyusunan persona dan user journey map, pembuatan wireframe low-fidelity hingga prototipe high-fidelity di Figma, lalu dievaluasi menggunakan metode System Usability Scale (SUS) untuk memastikan alur yang intuitif.',
-    role:
-      'UI/UX Designer & Researcher — memimpin riset pengguna, membangun komponen design system, merancang prototipe interaktif, serta menganalisis hasil usability testing.',
-    tech: ['Figma', 'Design Thinking', 'Wireframing', 'Prototyping', 'Usability Testing'],
-    githubUrl: 'https://github.com/salsabilladheawan4/imk-uiux-case-study', // Ganti link repo / dokumentasi
-    demoUrl: 'https://www.figma.com/', // Ganti link prototipe Figma
-  },
-  {
-    id: 5,
-    title: 'Animasi Komputer 1',
-    category: 'Game & Animasi',
-    course: 'Mata Kuliah · Multimedia & Motion',
-    year: '2025',
-    image: 'assets/images/project-animasi.svg', // Ganti dengan screenshot proyek Anda di assets/images/
-    shortDesc:
-      'Karya animasi pendek yang menerapkan 12 prinsip dasar animasi, rigging karakter, tata cahaya, dan komposisi sinematik.',
-    fullDesc:
-      'Produksi animasi komputer pendek mulai dari tahap pra-produksi (konsep cerita, storyboard, dan desain karakter), pemodelan serta rigging sederhana, pengaturan keyframe dengan prinsip squash-and-stretch serta anticipation, hingga rendering akhir dengan pencahayaan lembut dan harmonisasi warna.',
-    role:
-      '3D/2D Animator — menyusun storyboard, membuat aset visual dan rigging dasar, mengatur keyframe animasi, serta melakukan tahap lighting dan rendering.',
-    tech: ['Blender', 'Keyframe Animation', 'Storyboarding', 'Lighting & Render', 'Motion Design'],
-    githubUrl: 'https://github.com/salsabilladheawan4/animasi-komputer-1', // Ganti link repo / dokumentasi aset
-    demoUrl: 'https://demo.example.com/animasi-komputer-1', // Ganti link video preview
-  },
-  {
-    id: 6,
-    title: 'Pengembangan Permainan — Cahaya di Balik Jendela',
-    category: 'Game & Animasi',
-    course: 'Pengembangan Permainan · Kelompok 6 (2 TI E)',
-    year: '2026',
-    image: 'assets/images/cahaya-jendela/scene-pendopo-tamansiswa.jpg',
-    gallery: [
-      {
-        src: 'assets/images/cahaya-jendela/scene-pendopo-tamansiswa.jpg',
-        caption: 'Halaman Taman Siswa — Pertemuan Pemuda & Misi Pendidikan (SDG 4)',
-      },
-      {
-        src: 'assets/images/cahaya-jendela/scene-dalem-jayadipuran.jpg',
-        caption: 'Dalem Jayadipuran — Pusat Pemikiran & Awal Perjuangan Ki Hadjar',
-      },
-      {
-        src: 'assets/images/cahaya-jendela/scene-inspektur-belanda.jpg',
-        caption: 'Kantor Inspektur Belanda — Konfrontasi Ordonansi Sekolah Liar',
-      },
-    ],
-    shortDesc:
-      'Game edukasi sejarah 2D RPG petualangan naratif tentang perjuangan Ki Hadjar Dewantara mendirikan Taman Siswa melawan diskriminasi pendidikan kolonial.',
-    fullDesc:
-      'Cahaya di Balik Jendela adalah game edukasi sejarah bergenre RPG, Adventure, dan Educational (Story-Driven) berbasis RPG Maker MV yang mengangkat perjuangan Ki Hadjar Dewantara dalam mendirikan Taman Siswa di Yogyakarta di tengah tekanan pemerintah kolonial Belanda. Pemain menjelajahi 4 peta utama — Dalem Jayadipuran, Jalanan Yogyakarta, Halaman Taman Siswa, hingga Kantor Inspektur Belanda — sambil berinteraksi dengan NPC warga dan pemuda, mengumpulkan poin Wisdom, menyaksikan cuplikan video dokumenter pidato bersejarah dengan sistem switch otomatis, serta menghadapi konfrontasi Ordonansi Sekolah Liar yang mencerminkan nilai SDG 4 (Pendidikan Berkualitas) dan SDG 10 (Mengurangi Kesenjangan).',
-    role:
-      'Game Developer & Narrative Designer (Kelompok 6) — merancang alur cerita naratif, membangun 4 peta eksplorasi beserta karakter dan NPC di RPG Maker MV, mengatur logika event/switch serta cutscene video sejarah, dan menyusun dokumen proposal game.',
-    tech: ['RPG Maker MV', '2D Story-Driven RPG', 'Event & Switch System', 'Level & Map Design', 'SDG 4 & 10'],
-    docUrl: 'assets/docs/Proposal-Game-Cahaya-di-Balik-Jendela.pdf',
-    docDownloadName: 'Proposal-Game-Cahaya-di-Balik-Jendela.pdf',
-    githubUrl: 'https://github.com/salsabilladheawan4/cahaya-di-balik-jendela', // Ganti link repo GitHub jika ada
-    demoUrl: '',
-  },
-];
-
-/* ============================================================================
- * 1B. DATA PENGALAMAN & KEPANITIAAN (EDIT JABATAN, TAHUN, & FOTO DI SINI)
- * ============================================================================
- * Kategori valid untuk filter:
- * - "Kepanitiaan"
- * - "Konferensi"
- */
-const experiences = [
-  {
-    id: 1,
-    shortLabel: 'ISO PCR',
-    role: 'Divisi Tugas (Task Division)',
-    organization: 'Informative Study Orientation (ISO) PCR 2026',
-    type: 'Kepanitiaan',
-    period: '2026',
-    image: 'assets/images/experiences/iso-pcr-2026.jpg',
-    desc:
-      'Merancang dan mengimplementasikan berbagai bentuk tugas bagi mahasiswa baru selama rangkaian Informative Study Orientation (ISO) PCR 2026. Memastikan setiap tugas bersifat edukatif, membangun karakter, serta mendukung pemahaman mahasiswa baru terhadap kehidupan perkuliahan.',
-    highlights: ['Divisi Tugas', 'Orientasi Mahasiswa', 'Pengembangan Karakter'],
-  },
-  {
-    id: 2,
-    shortLabel: 'Sidang Terbuka Senat',
-    role: 'Divisi Acara',
-    organization: 'Sidang Terbuka Senat — Pelantikan Mahasiswa Baru PCR',
-    type: 'Kepanitiaan',
-    period: '2025',
-    image: 'assets/images/experiences/sidang-terbuka-senat.jpg',
-    desc:
-      'Bertugas pada Divisi Acara dalam rangkaian Sidang Terbuka Senat pelantikan mahasiswa baru Politeknik Caltex Riau. Mengatur rundown kegiatan, berkoordinasi dengan panitia lintas divisi, serta memastikan jalannya prosesi pelantikan berlangsung tertib dan khidmat.',
-    highlights: ['Divisi Acara', 'Manajemen Rundown', 'Pelantikan Maba'],
-  },
-  {
-    id: 3,
-    shortLabel: 'Goes To School',
-    role: 'Anggota Tim Wilayah Kota Solok, Sumatera Barat',
-    organization: 'Goes To School (GTS) — Politeknik Caltex Riau',
-    type: 'Kepanitiaan',
-    period: '2025',
-    image: 'assets/images/experiences/goes-to-school.jpg',
-    desc:
-      'Terlibat aktif dalam perencanaan dan pelaksanaan roadshow promosi kampus ke berbagai SMA/SMK di wilayah Kota Solok, Sumatera Barat. Berperan sebagai perwakilan wilayah dan duta kampus untuk memperkenalkan profil Politeknik Caltex Riau serta program-program studinya kepada calon mahasiswa baru.',
-    highlights: ['Roadshow SMA/SMK', 'Duta Kampus', 'Kota Solok, Sumbar'],
-  },
-  {
-    id: 4,
-    shortLabel: 'Ideathon X Impact',
-    role: 'Panitia Pelaksana',
-    organization: 'Ideathon X Impact — Kolaborasi KEMENKRAF & KEMENLU',
-    type: 'Kepanitiaan',
-    period: '2025',
-    image: 'assets/images/experiences/ideathon-x-impact.jpg',
-    desc:
-      'Kolaborasi program kerja antara KEMENKRAF (Kementerian Ekonomi Kreatif) dan KEMENLU (Kementerian Luar Kampus) berupa lomba proposal ide kewirausahaan yang diharapkan mampu memberikan dampak nyata bagi mahasiswa untuk memulai maupun mengembangkan usahanya.',
-    highlights: ['KEMENKRAF × KEMENLU', 'Lomba Proposal', 'Kewirausahaan'],
-  },
-  {
-    id: 5,
-    shortLabel: 'ITO 13 × FEST',
-    role: 'Panitia Pelaksana',
-    organization: 'ITO 13 × FEST (Information Technology Olympiad) — ITSA',
-    type: 'Kepanitiaan',
-    period: '2025',
-    image: 'assets/images/experiences/ito-itsa.jpg',
-    desc:
-      'Kegiatan tahunan yang diselenggarakan oleh ITSA (Information Technology Student Association) Politeknik Caltex Riau yang menghadirkan beragam cabang perlombaan teknologi informasi guna mewadahi inovasi dan kompetensi mahasiswa maupun pelajar.',
-    highlights: ['ITO 13 × FEST', 'Acara Tahunan', 'Kompetisi TI'],
-  },
-  {
-    id: 6,
-    shortLabel: 'Cisco Conference',
-    role: 'Panitia — Cisco Networking Academy',
-    organization: 'Cisco Conference (NetAcad) — Politeknik Caltex Riau',
-    type: 'Konferensi',
-    period: '2026',
-    image: 'assets/images/experiences/cisco-conference.jpg',
-    desc:
-      'Acara tahunan yang diselenggarakan oleh Cisco Networking Academy (NetAcad) yang dihadiri para instruktur, akademisi, dan praktisi teknologi dari seluruh Indonesia untuk berbagi informasi, pembaruan kurikulum jaringan, serta strategi pengembangan talenta digital guna memperluas wawasan dan jejaring profesional.',
-    highlights: ['Cisco NetAcad', 'Kurikulum Jaringan', 'Talenta Digital'],
-  },
-];
-
-/* ============================================================================
- * 1C. GALERI KUMPULAN FOTO KEPANITIAAN (TAMBAH FOTO BARU DI SINI)
+ * 1. STATE DATA AWAL (FALLBACK AMAN DARI DEFAULT_PORTFOLIO_DATA)
  * ============================================================================ */
-const committeeGallery = [
-  {
-    src: 'assets/images/experiences/iso-pcr-2026.jpg',
-    title: 'ISO PCR 2026 — Divisi Tugas',
-    year: '2026',
-  },
-  {
-    src: 'assets/images/experiences/sidang-terbuka-senat.jpg',
-    title: 'Sidang Terbuka Senat — Pelantikan Maba PCR',
-    year: '2025',
-  },
-  {
-    src: 'assets/images/experiences/goes-to-school.jpg',
-    title: 'Goes To School — Politeknik Caltex Riau',
-    year: '2025',
-  },
-  {
-    src: 'assets/images/experiences/ideathon-x-impact.jpg',
-    title: 'Ideathon X Impact — KEMENKRAF × KEMENLU',
-    year: '2025',
-  },
-  {
-    src: 'assets/images/experiences/ito-itsa.jpg',
-    title: 'ITO 13 × FEST',
-    year: '2025',
-  },
-  {
-    src: 'assets/images/experiences/cisco-conference.jpg',
-    title: 'Cisco Conference (NetAcad) — PCR',
-    year: '2026',
-  },
-];
+const fallbackData = window.DEFAULT_PORTFOLIO_DATA || {
+  profile: {},
+  projects: [],
+  experiences: [],
+  committeeGallery: [],
+};
+
+let projects = [...(fallbackData.projects || [])];
+let experiences = [...(fallbackData.experiences || [])];
+let committeeGallery = [...(fallbackData.committeeGallery || [])];
+
+function mapProjectRow(row) {
+  return {
+    id: row.id,
+    sort_order: row.sort_order ?? 0,
+    title: row.title || '',
+    category: row.category || 'Web Dev',
+    course: row.course || '',
+    year: row.year || '',
+    image: row.image || '',
+    gallery: Array.isArray(row.gallery) ? row.gallery : [],
+    shortDesc: row.short_desc || '',
+    fullDesc: row.full_desc || '',
+    role: row.role || '',
+    tech: Array.isArray(row.tech) ? row.tech : [],
+    docUrl: row.doc_url || '',
+    docDownloadName: row.doc_download_name || '',
+    githubUrl: row.github_url || '',
+    demoUrl: row.demo_url || '',
+  };
+}
+
+function mapExperienceRow(row) {
+  return {
+    id: row.id,
+    sort_order: row.sort_order ?? 0,
+    shortLabel: row.short_label || row.organization || '',
+    role: row.role || '',
+    organization: row.organization || '',
+    type: row.type || 'Kepanitiaan',
+    period: row.period || '',
+    image: row.image || 'assets/images/experience-placeholder.svg',
+    desc: row.desc_text || '',
+    highlights: Array.isArray(row.highlights) ? row.highlights : [],
+  };
+}
+
+function applyProfileToDOM(profile) {
+  if (!profile) return;
+  const heroEyebrow = document.getElementById('hero-eyebrow');
+  const heroSubtitle = document.getElementById('hero-subtitle');
+  const heroImg = document.getElementById('hero-profile-img');
+  const aboutImg = document.getElementById('about-profile-img');
+  const aboutBio = document.getElementById('about-bio-text');
+  const mSem = document.getElementById('metric-semester');
+  const mProj = document.getElementById('metric-projects');
+  const mCamp = document.getElementById('metric-campus');
+  const heroEmailBtn = document.getElementById('hero-email-btn');
+  const emailLink = document.getElementById('contact-email-link');
+  const emailText = document.getElementById('contact-email-text');
+  const githubLink = document.getElementById('contact-github-link');
+  const githubText = document.getElementById('contact-github-text');
+  const linkedinLink = document.getElementById('contact-linkedin-link');
+  const linkedinText = document.getElementById('contact-linkedin-text');
+
+  if (heroEyebrow && profile.hero_eyebrow) heroEyebrow.textContent = profile.hero_eyebrow;
+  if (heroSubtitle && profile.hero_subtitle) heroSubtitle.textContent = profile.hero_subtitle;
+  if (profile.profile_image) {
+    if (heroImg) heroImg.src = profile.profile_image;
+    if (aboutImg) aboutImg.src = profile.profile_image;
+  }
+  if (aboutBio && profile.about_bio) aboutBio.textContent = profile.about_bio;
+  if (mSem && profile.metric_semester) mSem.textContent = profile.metric_semester;
+  if (mProj && profile.metric_projects) mProj.textContent = profile.metric_projects;
+  if (mCamp && profile.metric_campus) mCamp.textContent = profile.metric_campus;
+
+  if (profile.email) {
+    const mailHref = `mailto:${profile.email}`;
+    if (heroEmailBtn) heroEmailBtn.href = mailHref;
+    if (emailLink) emailLink.href = mailHref;
+    if (emailText) emailText.textContent = profile.email;
+  }
+  if (profile.github_url) {
+    if (githubLink) githubLink.href = profile.github_url;
+    if (githubText) githubText.textContent = profile.github_url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  }
+  if (profile.linkedin_url) {
+    if (linkedinLink) linkedinLink.href = profile.linkedin_url;
+    if (linkedinText) linkedinText.textContent = profile.linkedin_url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  }
+}
 
 /* ============================================================================
  * 2. INISIALISASI DOM & STATE
@@ -792,6 +615,53 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   renderCommitteeGallery();
+
+  /* ==========================================================================
+   * 3D. SINKRONISASI DATA LIVE DARI SUPABASE (JIKA SUDAH DIKONFIGURASI)
+   * ========================================================================== */
+  async function syncFromSupabase() {
+    if (typeof window.createPortfolioSupabaseClient !== 'function') return;
+    const sb = window.createPortfolioSupabaseClient();
+    if (!sb) return;
+
+    try {
+      const [profileRes, projectsRes, expRes, galleryRes] = await Promise.all([
+        sb.from('portfolio_profile').select('*').eq('id', 1).maybeSingle(),
+        sb.from('portfolio_projects').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+        sb.from('portfolio_experiences').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+        sb.from('portfolio_gallery').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+      ]);
+
+      if (!profileRes.error && profileRes.data) {
+        applyProfileToDOM(profileRes.data);
+      }
+
+      if (!projectsRes.error && Array.isArray(projectsRes.data) && projectsRes.data.length > 0) {
+        projects = projectsRes.data.map(mapProjectRow);
+        renderProjects(activeCategory, false);
+      }
+
+      if (!expRes.error && Array.isArray(expRes.data) && expRes.data.length > 0) {
+        experiences = expRes.data.map(mapExperienceRow);
+        renderExperiences(activeExpCategory, false);
+      }
+
+      if (!galleryRes.error && Array.isArray(galleryRes.data) && galleryRes.data.length > 0) {
+        committeeGallery = galleryRes.data.map((row) => ({
+          id: row.id,
+          src: row.src,
+          title: row.title,
+          year: row.year || '',
+        }));
+        renderCommitteeGallery();
+      }
+    } catch (err) {
+      // Fallback aman tetap memakai data bawaan jika koneksi offline/terputus
+      console.warn('Menggunakan data bawaan portofolio:', err.message);
+    }
+  }
+
+  syncFromSupabase();
 
   /* ==========================================================================
    * 4. MODAL DETAIL PROYEK & GALERI SCREENSHOT
