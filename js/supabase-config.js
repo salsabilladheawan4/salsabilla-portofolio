@@ -9,8 +9,8 @@
  *    (Anon Key memang aman diletakkan di frontend selama RLS aktif di schema.sql)
  */
 window.SUPABASE_CONFIG = {
-  url: '', // Contoh: 'https://abcdefghijklmno.supabase.co'
-  anonKey: '', // Contoh: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+  url: 'https://pzsqdvfgkvqmzzzjtkfs.supabase.co',
+  anonKey: 'sb_publishable_Tqwn_0Nd6X8J_f8A64laIw_pH3b4Dhb',
   storageBucket: 'portfolio-media',
 };
 

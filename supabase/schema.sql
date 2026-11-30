@@ -93,6 +93,13 @@ as $$
     );
 $$;
 
+-- Hak Akses SQL (Wajib sebelum RLS berjalan)
+grant usage on schema public to anon, authenticated;
+grant select on public.portfolio_profile, public.portfolio_projects, public.portfolio_experiences, public.portfolio_gallery to anon, authenticated;
+grant insert, update, delete on public.portfolio_profile, public.portfolio_projects, public.portfolio_experiences, public.portfolio_gallery to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function public.is_portfolio_admin() to anon, authenticated;
+
 -- Policy Baca Publik (Semua Pengunjung Boleh SELECT)
 drop policy if exists "Public read profile" on public.portfolio_profile;
 create policy "Public read profile" on public.portfolio_profile
