@@ -91,17 +91,8 @@ window.DEFAULT_PORTFOLIO_DATA = {
       category: 'Web Dev',
       course: 'Sistem Informasi Geografis · Kelompok 3',
       year: '2026',
-      image: 'assets/images/webgis-pekanbaru/webgis-peta.png',
-      gallery: [
-        {
-          src: 'assets/images/webgis-pekanbaru/webgis-peta.png',
-          caption: 'Peta Interaktif OpenLayers — Popup Detail & Foto Survei Sekolah',
-        },
-        {
-          src: 'assets/images/webgis-pekanbaru/webgis-beranda.png',
-          caption: 'Halaman Beranda — Pratinjau Interaktif & Ringkasan Data SIG',
-        },
-      ],
+      image: 'assets/images/webgis-pekanbaru/webgis-beranda.png',
+      gallery: [],
       shortDesc:
         'Aplikasi WebGIS interaktif untuk memetakan dan menganalisis aksesibilitas 30 fasilitas pendidikan di Kota Pekanbaru berbasis OpenLayers & Supabase GeoJSON.',
       fullDesc:
