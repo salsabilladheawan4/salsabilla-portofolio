@@ -13,7 +13,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     about_bio:
       'Saya adalah mahasiswa Semester 5 Program Studi Sarjana Terapan Teknik Informatika di Politeknik Caltex Riau, Pekanbaru. Terbiasa belajar melalui proyek bengkel berbasis studi kasus nyata, saya memadukan ketelitian struktur kode dengan tampilan antarmuka yang bersih, hangat, dan mudah dipahami pengguna.',
     metric_semester: '5',
-    metric_projects: '6+',
+    metric_projects: '7+',
     metric_campus: 'Politeknik Caltex Riau',
     email: 'salsabilladheawanshenz@gmail.com',
     github_url: 'https://github.com/salsabilladheawan4',
@@ -85,8 +85,38 @@ window.DEFAULT_PORTFOLIO_DATA = {
       demoUrl: 'https://jambangspace.vercel.app/',
     },
     {
-      id: 3,
+      id: 7,
       sort_order: 3,
+      title: 'Sistem Informasi Geografis — WebGIS Pendidikan Pekanbaru',
+      category: 'Web Dev',
+      course: 'Sistem Informasi Geografis · Kelompok 3',
+      year: '2026',
+      image: 'assets/images/webgis-pekanbaru/webgis-peta.png',
+      gallery: [
+        {
+          src: 'assets/images/webgis-pekanbaru/webgis-peta.png',
+          caption: 'Peta Interaktif OpenLayers — Popup Detail & Foto Survei Sekolah',
+        },
+        {
+          src: 'assets/images/webgis-pekanbaru/webgis-beranda.png',
+          caption: 'Halaman Beranda — Pratinjau Interaktif & Ringkasan Data SIG',
+        },
+      ],
+      shortDesc:
+        'Aplikasi WebGIS interaktif untuk memetakan dan menganalisis aksesibilitas 30 fasilitas pendidikan di Kota Pekanbaru berbasis OpenLayers & Supabase GeoJSON.',
+      fullDesc:
+        'SIG Pendidikan Pekanbaru adalah aplikasi WebGIS interaktif yang memetakan dan menganalisis aksesibilitas 30 titik fasilitas pendidikan & halte (SD, SMP, SMA, SMK, TK, MI, MA, dan Halte), 5 rute akses estimasi, serta 5 zona pendidikan & permukiman di Kota Pekanbaru berdasarkan data survei lapangan Avenza Maps (WGS 84 / EPSG:4326). Dilengkapi pencarian sekolah real-time, 4 layer tematik, filter multi-kriteria (kondisi jalan, pedestrian, kelas aksesibilitas, jenis fasilitas, dan moda transportasi), perhitungan skor aksesibilitas berbobot per zona, serta popup detail fitur berisi galeri foto lapangan.',
+      role:
+        'WebGIS Developer (Kelompok 3) — merancang antarmuka beranda & peta interaktif berbasis OpenLayers dan Vite, mengintegrasikan layer GeoJSON dari Supabase, membangun filter multi-kriteria, analisis skor zona, serta popup foto survei lapangan.',
+      tech: ['OpenLayers', 'WebGIS / GeoJSON', 'Vite', 'Supabase', 'Vercel'],
+      docUrl: '',
+      docDownloadName: '',
+      githubUrl: 'https://github.com/salsabilladheawan4/webgis-pendidikan-pekanbaru',
+      demoUrl: 'https://webgis-pendidikan-pekanbaru.vercel.app/',
+    },
+    {
+      id: 3,
+      sort_order: 4,
       title: 'Data Warehouse',
       category: 'Data',
       course: 'Mata Kuliah · Data Engineering & BI',
@@ -107,7 +137,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     },
     {
       id: 4,
-      sort_order: 4,
+      sort_order: 5,
       title: 'Interaksi Manusia dan Komputer',
       category: 'UI/UX',
       course: 'Mata Kuliah · Human-Computer Interaction',
@@ -128,7 +158,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     },
     {
       id: 5,
-      sort_order: 5,
+      sort_order: 6,
       title: 'Animasi Komputer 1',
       category: 'Game & Animasi',
       course: 'Mata Kuliah · Multimedia & Motion',
@@ -149,7 +179,7 @@ window.DEFAULT_PORTFOLIO_DATA = {
     },
     {
       id: 6,
-      sort_order: 6,
+      sort_order: 7,
       title: 'Pengembangan Permainan — Cahaya di Balik Jendela',
       category: 'Game & Animasi',
       course: 'Pengembangan Permainan · Kelompok 6 (2 TI E)',
